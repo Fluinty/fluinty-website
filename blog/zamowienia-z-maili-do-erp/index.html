@@ -26,8 +26,8 @@
     gtag('config', 'G-SZ9P7Y055L');
   </script>
 
-  <title>Zamówienia z maili do ERP bez API. Jak to działa u Eticodu | Fluinty</title>
-  <meta name="description" content="Dwa tory, kontrola kompletu danych i wpis do systemu, który nie wystawia API. Opis wdrożenia, w którym od startu nie było ani jednego błędnego wpisu.">
+  <title>Jak zamówienia z maili trafiają do ERP, który nie ma API. Przykład Eticodu | Fluinty</title>
+  <meta name="description" content="Automat prowadzi zamówienia dwoma torami, sprawdza komplet danych i wpisuje je do systemu, który nie ma API. Opisujemy wdrożenie, w którym od startu nie było ani jednego błędnego wpisu.">
   <link rel="canonical" href="https://fluinty.pl/blog/zamowienia-z-maili-do-erp/">
   <link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/zamowienia-z-maili-do-erp/">
   <link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/email-orders-into-erp/">
@@ -36,8 +36,8 @@
   <meta property="og:site_name" content="Fluinty">
   <meta property="og:locale" content="pl_PL">
   <meta property="og:url" content="https://fluinty.pl/blog/zamowienia-z-maili-do-erp/">
-  <meta property="og:title" content="Zamówienia z maili do ERP bez API. Jak to działa u Eticodu | Fluinty">
-  <meta property="og:description" content="Dwa tory, kontrola kompletu danych i wpis do systemu, który nie wystawia API. Opis wdrożenia, w którym od startu nie było ani jednego błędnego wpisu.">
+  <meta property="og:title" content="Jak zamówienia z maili trafiają do ERP, który nie ma API. Przykład Eticodu | Fluinty">
+  <meta property="og:description" content="Automat prowadzi zamówienia dwoma torami, sprawdza komplet danych i wpisuje je do systemu, który nie ma API. Opisujemy wdrożenie, w którym od startu nie było ani jednego błędnego wpisu.">
   <meta property="og:image" content="https://fluinty.pl/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -154,7 +154,7 @@
           </ol>
         </nav>
 
-        <h1 id="post-h">Zamówienia z maili do ERP bez API. Jak to działa u Eticodu</h1>
+        <h1 id="post-h">Jak zamówienia z maili trafiają do ERP, który nie ma API. Przykład Eticodu</h1>
 
         <p class="row small" style="gap: 12px;">
           <img src="../../assets/zespol/adam-nelip.jpg" alt="" width="38" height="38"
@@ -164,49 +164,35 @@
 
         <p class="lead" style="max-width: 800px;">Eticod to drukarnia etykiet. Zamówienia przychodzą mailem: w treści
           albo w załączniku PDF. Ręczne wpisanie jednego do ERP zajmowało 20–25 minut. Od marca 2026 robi to agent,
-          choć system nie ma API. Poniżej cały przebieg, krok po kroku.</p>
+          choć system nie ma API. Niżej opisujemy cały przebieg krok po kroku.</p>
       </div>
 
       <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
         <div class="stack sr" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
-          <h2 id="dwa-tory" style="font-size: clamp(23px, 2.4vw, 30px);">Dwa tory: treść maila i załącznik z Dysku</h2>
+          <h2 id="dwa-tory" style="font-size: clamp(23px, 2.4vw, 30px);">Automat czyta treść maila i załącznik z Dysku</h2>
           <p class="body-2">Agent pilnuje skrzynki zamówieniowej i wyławia maile z zamówieniami spośród reszty
-            korespondencji. Każde zamówienie idzie dalej dwoma torami. Pierwszy tor czyta treść maila: kto zamawia, co,
-            ile i na kiedy. Drugi tor zapisuje załącznik na Google Drive i uruchamia na nim OCR w Gemini. PDF-y
+            korespondencji. Każde zamówienie idzie dalej dwoma torami. W pierwszym torze automat czyta treść maila: kto zamawia, co, ile i na kiedy. W drugim zapisuje załącznik na Google Drive i odczytuje go OCR-em w Gemini. PDF-y
             przychodzą w różnych układach, więc odczyt nie może opierać się na jednym stałym szablonie.</p>
-          <p class="body-2">Oba tory kończą w tym samym arkuszu Google Sheets. Arkusz jest jednocześnie kolejką i
-            logiem: każdy wiersz ma źródło, z którego dane zostały odczytane. Dopiero stamtąd zamówienie idzie do
+          <p class="body-2">Oba tory kończą się w tym samym arkuszu Google Sheets. Arkusz jest jednocześnie kolejką i logiem: przy każdym wierszu widać, skąd automat odczytał dane. Dopiero stamtąd zamówienie idzie do
             ERP.</p>
           <p class="body-2">Osobna reguła dotyczy daty wysyłki. Termin z maila nie zawsze wypada w dzień roboczy.
             System sam wylicza datę wysyłki (7 dni przed dostawą) i produkcji (2 dni przed wysyłką), a gdy wypada weekend, cofa ją na piątek. To drobiazg,
             ale bez niego zamówienie „na sobotę” ląduje w ERP z datą, w którą nikt nie pracuje.</p>
 
-          <h2 id="kontrola-pol" style="font-size: clamp(23px, 2.4vw, 30px); margin-top: 14px;">Kontrola pól, zanim
-            cokolwiek trafi do systemu</h2>
-          <p class="body-2">Wpis do ERP jest ostatnim krokiem, nie pierwszym. Zanim automat go wykona, sprawdza komplet
-            pól: klienta, pozycje, ilości, terminy. Jeśli czegoś brakuje, zamówienie nie idzie dalej. Wraca do
+          <h2 id="kontrola-pol" style="font-size: clamp(23px, 2.4vw, 30px); margin-top: 14px;">Automat sprawdza pola, zanim cokolwiek trafi do systemu</h2>
+          <p class="body-2">Automat wpisuje zamówienie do ERP dopiero na samym końcu. Najpierw sprawdza, czy ma wszystkie pola: klienta, pozycje, ilości i terminy. Jeśli czegoś brakuje, zamówienie nie idzie dalej. Wraca do
             człowieka z informacją, którego pola nie udało się odczytać, i z linkiem do źródła.</p>
           <blockquote class="h3"
             style="border-left: 3px solid var(--teal); padding: 6px 0 6px 28px; margin-block: 4px; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.35; color: var(--text);">
-            Wpis do ERP jest ostatnim krokiem, nie pierwszym. Wszystko, co niepewne, zatrzymuje się wcześniej.
+            Do ERP automat wpisuje zamówienie na samym końcu. Wszystko, czego nie jest pewien, zatrzymuje wcześniej.
           </blockquote>
-          <p class="body-2">To jedyna sytuacja, w której ktoś z zespołu dotyka procesu. Nie poprawia wpisu w ERP, tylko
-            uzupełnia brak w arkuszu. Reszta dzieje się bez niego.</p>
+          <p class="body-2">Tylko wtedy ktoś z zespołu musi coś zrobić. Uzupełnia brak w arkuszu, a wpisu w ERP w ogóle nie poprawia. Resztą zajmuje się automat.</p>
 
-          <h2 id="erp-bez-api" style="font-size: clamp(23px, 2.4vw, 30px); margin-top: 14px;">ERP bez API: automat
-            klika to, co klikałby człowiek</h2>
-          <p class="body-2">ERP Eticodu nie wystawia API. Nie da się do niego wysłać zamówienia jednym zapytaniem.
-            Zamiast tego automat przeglądarkowy loguje się do systemu i wykonuje wpis w jego interfejsie, klik po
-            kliku, dokładnie tak, jak robił to pracownik. Różnica jest taka, że robi to za każdym razem tak samo i
-            zostawia ślad każdej operacji w logu.</p>
-          <p class="body-2">Nie wymagało to zmiany systemu ani nowego modułu. Wymagało za to zebrania dostępów i konta
-            technicznego przed startem, nie w trakcie.</p>
-          <p class="body-2">Co z tego wynika. Ręczne wpisanie jednego zamówienia zajmowało 20–25 minut. Dziś zajmuje 0,
-            a od startu do ERP nie trafił ani jeden błędny wpis. U Eticodu daje to około 160 godzin miesięcznie,
-            przy 300–500 zamówieniach w miesiącu. Nie mierzymy tego stoperem, tylko liczymy z wolumenu, i tak też
-            podpisujemy tę liczbę w case study.</p>
-          <p class="body-2">Jeśli u Was zamówienia też przychodzą mailem i ktoś je przepisuje, policzcie to samo:
-            liczba zamówień razy czas jednego wpisu. Ile z tego realnie odzyskać, liczymy na bezpłatnej rozmowie.</p>
+          <h2 id="erp-bez-api" style="font-size: clamp(23px, 2.4vw, 30px); margin-top: 14px;">ERP nie ma API, więc automat klika to, co klikałby człowiek</h2>
+          <p class="body-2">ERP Eticodu nie ma API, więc nie da się do niego wysłać zamówienia jednym zapytaniem. Zamiast tego automat loguje się do systemu przez przeglądarkę i wpisuje zamówienie klik po kliku, dokładnie tak, jak robił to pracownik. Różnica polega na tym, że za każdym razem robi to tak samo i każdą operację zapisuje w logu.</p>
+          <p class="body-2">Nie trzeba było zmieniać systemu ani kupować nowego modułu. Trzeba było za to przed startem zebrać dostępy i założyć konto techniczne.</p>
+          <p class="body-2">W liczbach wygląda to tak. Ręczne wpisanie jednego zamówienia zajmowało 20–25 minut. Dziś nie zajmuje nikomu ani minuty, a od startu do ERP nie trafił ani jeden błędny wpis. Przy 300–500 zamówieniach miesięcznie daje to u Eticodu około 160 godzin. Nikt tego nie mierzył stoperem. Wyliczamy to z liczby zamówień i tak też podpisujemy na stronie wdrożenia.</p>
+          <p class="body-2">Jeśli u Was zamówienia też przychodzą mailem i ktoś je przepisuje, policzcie to tak samo: liczbę zamówień pomnóżcie przez czas jednego wpisu. Ile z tego da się odzyskać, policzymy na bezpłatnej rozmowie.</p>
 
           <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
             <a class="link-more" href="../../blog/">
@@ -229,7 +215,7 @@
           <ul class="metrics" style="border-top: 1px solid var(--line); padding-top: 18px; gap: 16px;">
             <li class="metric">
               <span class="metric-num" style="font-size: clamp(26px, 2.6vw, 34px);">160 h</span>
-              <span class="metric-lab">miesięcznie, wyliczone: 300–500 zamówień po 20–25 min</span>
+              <span class="metric-lab">miesięcznie według wyliczenia: 300–500 zamówień po 20–25 minut</span>
             </li>
             <li class="metric">
               <span class="metric-num" style="font-size: clamp(26px, 2.6vw, 34px);">0</span>
@@ -237,11 +223,11 @@
             </li>
             <li class="metric">
               <span class="metric-num" style="font-size: clamp(26px, 2.6vw, 34px);">20–25 min</span>
-              <span class="metric-lab">ręcznie na zamówienie, teraz 0</span>
+              <span class="metric-lab">tyle zajmowało ręczne wpisanie jednego zamówienia, a teraz nie zajmuje ani minuty</span>
             </li>
           </ul>
           <p style="border-top: 1px solid var(--line); padding-top: 18px;">
-            <a class="link-more" href="../../realizacje/eticod/">Zobacz case study
+            <a class="link-more" href="../../realizacje/eticod/">Zobacz opis wdrożenia
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
                 aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"></path></svg>
             </a>
@@ -289,8 +275,7 @@
         </svg>
 
         <h2 id="cta-h">Opowiedzcie nam o jednym procesie.</h2>
-        <p class="lead" style="max-width: 580px;">W 24 godziny wracamy z pomysłem na automatyzację i wyliczeniem
-          korzyści. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+        <p class="lead" style="max-width: 580px;">W ciągu 24 godzin odezwiemy się z pomysłem na automatyzację i wyliczeniem, ile możecie zyskać. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
         <a class="btn btn-primary glow" href="../../kontakt/">Umów bezpłatną konsultację</a>
         <p class="row small cta-contacts">
           <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
@@ -310,8 +295,7 @@
             <img src="../../assets/logo.png" alt="" width="24" height="24">
             <span class="brand-word" style="font-size: 22px;">fluinty.</span>
           </a>
-          <p style="font-size: 14px; color: #8FB0CC; line-height: 1.6;">Agencja automatyzacji AI dla polskich MŚP.
-            Katowice.</p>
+          <p style="font-size: 14px; color: #8FB0CC; line-height: 1.6;">Automatyzujemy procesy w polskich MŚP. Jesteśmy z Katowic.</p>
         </div>
 
         <div>

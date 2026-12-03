@@ -27,7 +27,7 @@
   </script>
 
   <title>Co to jest RPA? Robotyzacja procesów w małej firmie | Fluinty</title>
-  <meta name="description" content="RPA to program, który klika w systemach tak jak pracownik. Jak działa, kiedy go nie potrzebujecie, ile kosztuje, ile trwa wdrożenie i co z darmowym Power Automate.">
+  <meta name="description" content="RPA to program, który klika w systemach tak jak pracownik. Wyjaśniamy, jak działa, kiedy go nie potrzebujecie, ile kosztuje, ile trwa wdrożenie i co z darmowym Power Automate.">
   <link rel="canonical" href="https://fluinty.pl/blog/co-to-jest-rpa/">
 
   <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:url" content="https://fluinty.pl/blog/co-to-jest-rpa/">
   <meta property="og:title" content="Co to jest RPA? Robotyzacja procesów w małej firmie | Fluinty">
-  <meta property="og:description" content="RPA to program, który klika w systemach tak jak pracownik. Jak działa, kiedy go nie potrzebujecie, ile kosztuje, ile trwa wdrożenie i co z darmowym Power Automate.">
+  <meta property="og:description" content="RPA to program, który klika w systemach tak jak pracownik. Wyjaśniamy, jak działa, kiedy go nie potrzebujecie, ile kosztuje, ile trwa wdrożenie i co z darmowym Power Automate.">
   <meta property="og:image" content="https://fluinty.pl/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -150,7 +150,7 @@
     @media (min-width: 900px) {
       [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
     }
-    /* ramka "Nasze zdanie" */
+    /* ramka "Naszym zdaniem" */
     [data-post] .art-take { background: var(--gray); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
   </style>
 
@@ -159,7 +159,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Co to jest RPA? Robotyzacja procesów na przykładzie zamówień przepisywanych do starego systemu",
-    "description": "RPA to program, który klika w systemach tak jak pracownik. Jak działa, kiedy go nie potrzebujecie, ile kosztuje, ile trwa wdrożenie i co z darmowym Power Automate.",
+    "description": "RPA to program, który klika w systemach tak jak pracownik. Wyjaśniamy, jak działa, kiedy go nie potrzebujecie, ile kosztuje, ile trwa wdrożenie i co z darmowym Power Automate.",
     "inLanguage": "pl-PL",
     "datePublished": "2026-11-06",
     "dateModified": "2026-11-06",
@@ -233,7 +233,7 @@
             <li><a href="#pytania">Częste pytania</a></li>
           </ol>
           <p style="border-top: 1px solid var(--line); padding-top: 16px;">
-            <a class="link-more" href="../../#kalkulator">Policz koszt ręcznej pracy
+            <a class="link-more" href="../../#kalkulator">Policzcie koszt ręcznej pracy
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
                 aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"></path></svg>
             </a>
@@ -276,20 +276,16 @@
             Pracownik przepisywał więc każde zamówienie ręcznie, a jedno zajmowało mu od 20 do 25&nbsp;minut.</p>
           <p class="body-2">Dziś proces składa się z trzech części:</p>
           <ul class="art-list body-2">
-            <li><b>Odczyt.</b> Agent AI czyta maila, a załącznik trafia na Dysk Google i do odczytu tekstu. Oba
-              tory kończą w jednym arkuszu, który jest jednocześnie kolejką i dziennikiem.</li>
+            <li><b>Odczyt.</b> Agent AI czyta maila, a załącznik trafia na Dysk Google i do odczytu tekstu. Oba tory kończą się w jednym arkuszu, który jest jednocześnie kolejką i dziennikiem.</li>
             <li><b>Kontrola.</b> Zanim cokolwiek trafi do systemu, sprawdzamy komplet pól: klienta, pozycje,
               ilości, terminy. Jeśli czegoś brakuje, zamówienie wraca do człowieka z informacją, którego pola nie
               udało się odczytać.</li>
             <li><b>Wpis.</b> Dopiero tu pracuje robot RPA. Loguje się do systemu w przeglądarce i wpisuje zamówienie
               klik po kliku, tak jak robił to pracownik.</li>
           </ul>
-          <p class="body-2">Przy 300 do 500 zamówieniach miesięcznie zespół odzyskał w ten sposób około
-            160&nbsp;godzin. Od startu w marcu 2026 do systemu nie trafił ani jeden błędny wpis. Pełny opis jest we
-            wpisie <a href="../../blog/zamowienia-z-maili-do-erp/">Zamówienia z maili do ERP bez API</a> i w
-            <a href="../../realizacje/eticod/">case study Eticod</a>.</p>
-          <aside class="art-take" aria-label="Nasze zdanie">
-            <p class="eyebrow">Nasze zdanie</p>
+          <p class="body-2">Przy 300 do 500 zamówieniach miesięcznie zespół według wyliczenia oszczędza w ten sposób około 160 godzin. Od startu w marcu 2026 do systemu nie trafił ani jeden błędny wpis. Cały przebieg opisujemy we wpisie <a href="../../blog/zamowienia-z-maili-do-erp/">Jak zamówienia z maili trafiają do ERP, który nie ma API</a> i na <a href="../../realizacje/eticod/">stronie wdrożenia w Eticodzie</a>.</p>
+          <aside class="art-take" aria-label="Naszym zdaniem">
+            <p class="eyebrow">Naszym zdaniem</p>
             <p class="body-2"><b>Robot to najmniejsza część projektu.</b> Firmy często zaczynają od pytania, jakie
               narzędzie RPA kupić. U Eticodu najwięcej pracy poszło w odczyt maili i PDF-ów, które każdy klient
               wysyła po swojemu, i w sprawdzanie, czy zamówienie jest kompletne. Sam wpis do systemu był najprostszy.
@@ -299,7 +295,7 @@
 
           <h2 id="do-czego">Do czego RPA się nadaje</h2>
           <p class="body-2">Robot sprawdza się przy czynnościach, które da się opisać na jednej kartce i w których nie
-            pada „to zależy”. Najczęściej spotykamy je tutaj:</p>
+            pada „to zależy”. Najczęściej są to:</p>
           <ul class="art-list body-2">
             <li>wpisywanie zamówień, faktur albo zleceń do programu, którego nie da się z niczym połączyć,</li>
             <li>przenoszenie danych między dwoma programami, które się ze sobą nie dogadują,</li>
@@ -307,7 +303,7 @@
             <li>zakładanie kartotek kontrahentów i towarów na podstawie arkusza.</li>
           </ul>
           <p class="body-2">Liczy się też, jak często to się powtarza. Jeśli kilka razy w miesiącu, robot się nie
-            zwróci. Jeśli kilkaset razy, zwykle zwraca się szybko. Jak to policzyć, opisujemy w poradniku
+            zwróci. Jeśli dzień w dzień, zwykle zwraca się szybko. Jak to policzyć, opisujemy w poradniku
             <a href="../../blog/automatyzacja-biznesu/">Automatyzacja biznesu w MŚP</a>.</p>
 
           <h2 id="plan-b">Najpierw połączenie, potem robot</h2>
@@ -317,27 +313,25 @@
           <p class="body-2">W popularnych programach, takich jak Subiekt, Optima, Symfonia czy enova, możliwości
             zależą od wersji i wykupionych modułów. Dlatego zanim cokolwiek wycenimy, sprawdzamy to na Waszej
             licencji.</p>
-          <aside class="art-take" aria-label="Nasze zdanie">
-            <p class="eyebrow">Nasze zdanie</p>
+          <aside class="art-take" aria-label="Naszym zdaniem">
+            <p class="eyebrow">Naszym zdaniem</p>
             <p class="body-2"><b>RPA to plan B.</b> Jeśli Wasz system da się połączyć bezpośrednio, mówimy to wprost
-              i robota nie budujemy, nawet gdy pytacie właśnie o RPA. Robot ma sens tam, gdzie innej drogi nie ma
-              albo jej uruchomienie u producenta trwałoby miesiącami. Firmy, które sprzedają licencje RPA, rzadko
-              zaczynają rozmowę od tego pytania.</p>
+              i robota nie budujemy, nawet gdy pytacie właśnie o RPA. Robota budujemy tam, gdzie innej drogi nie ma
+              albo jej uruchomienie u producenta trwałoby miesiącami. Firmy, które sprzedają licencje RPA, rzadko mówią o tym na początku rozmowy.</p>
           </aside>
 
           <h2 id="zawodzi">Gdzie RPA zawodzi</h2>
-          <p class="body-2">RPA ma jedną dużą słabość: zależy od wyglądu ekranu. Kiedy producent przesunie przycisk,
+          <p class="body-2">Pierwsza słabość RPA polega na tym, że robot zależy od wyglądu ekranu. Kiedy producent przesunie przycisk,
             zmieni nazwę pola albo doda okienko z komunikatem, robot może stanąć tam, gdzie człowiek nawet by nie
             mrugnął. Kłopot sprawiają też wygasające sesje i system, który akurat nie odpowiada. Nasze roboty po
-            nieudanej próbie ponawiają operację, a jeśli dalej nie idzie, zatrzymują się i dają nam znać. Zamówienie
-            nie ginie, tylko czeka w kolejce, aż poprawimy instrukcję.</p>
+            nieudanej próbie ponawiają operację, a jeśli dalej nie idzie, zatrzymują się i dają nam znać. Zamówienie nie ginie. Czeka w kolejce, aż poprawimy instrukcję.</p>
           <p class="body-2">Druga słabość: robot nie czyta. Nie wyciągnie danych z maila napisanego własnymi słowami
             ani z krzywego skanu faktury. Potrzebuje danych, które ktoś albo coś wcześniej uporządkowało.</p>
-          <aside class="art-take" aria-label="Nasze zdanie">
-            <p class="eyebrow">Nasze zdanie</p>
-            <p class="body-2"><b>Kruchość robota trzeba policzyć przed umową.</b> Każda zmiana ekranu może go
+          <aside class="art-take" aria-label="Naszym zdaniem">
+            <p class="eyebrow">Naszym zdaniem</p>
+            <p class="body-2"><b>To, że robot łatwo staje, trzeba uwzględnić przed umową.</b> Każda zmiana ekranu może go
               zatrzymać, więc przy wycenie pytamy, jak często producent wypuszcza aktualizacje, i od razu mówimy,
-              ile kosztuje opieka. Przy RPA opieka ma więcej sensu niż przy połączeniu przez API, bo ktoś musi
+              ile kosztuje opieka. Przy RPA opieka przydaje się bardziej niż przy połączeniu przez API, bo ktoś musi
               poprawić instrukcję, kiedy ekran się zmieni. Wolimy to powiedzieć na pierwszej rozmowie niż
               tłumaczyć się po pierwszej aktualizacji.</p>
           </aside>
@@ -349,7 +343,7 @@
             już przychodzić w równym formacie.</p>
           <p class="body-2">U nas podział jest zawsze ten sam: AI czyta, reguły sprawdzają komplet danych, robot
             wpisuje wynik do systemu, a człowiek zatwierdza to, co niepewne. O tym, czy coś trafi do systemu,
-            decyduje reguła, więc każdy wpis da się sprawdzić w logu.</p>
+            decyduje reguła, a każdy wpis da się sprawdzić w logu.</p>
 
           <h2 id="narzedzia">Narzędzia RPA, także darmowe</h2>
           <p class="body-2">Microsoft udostępnia <b>Power Automate for desktop</b> bez dodatkowej opłaty użytkownikom
@@ -358,26 +352,24 @@
           <p class="body-2">Są też duże platformy, na przykład UiPath, Automation Anywhere i Blue Prism. Mają własne
             licencje i narzędzia do zarządzania dziesiątkami robotów naraz. Projektowano je z myślą o korporacjach,
             które mają osobny zespół od robotów.</p>
-          <p class="body-2">Skoro jest darmowe narzędzie, to za co płaci się nam? Za to, czego w samym robocie nie ma:
+          <p class="body-2">Skoro jest darmowe narzędzie, to za co mielibyście nam płacić? Za to, czego w samym robocie nie ma:
             odczyt maili i dokumentów, kontrolę danych przed wpisem, log każdej operacji i kogoś, kto poprawi robota,
-            kiedy program się zmieni. Budujemy to w n8n, na naszym serwerze albo na instancji u Was. Jeśli Wasz
+            kiedy program się zmieni. Budujemy to w n8n, na naszym serwerze albo na Waszym serwerze. Jeśli Wasz
             proces to proste przeklejanie danych z arkusza do jednego programu, spróbujcie najpierw sami
             w Power Automate. Może się okazać, że to wystarczy.</p>
 
           <h2 id="bezpieczenstwo">Bezpieczeństwo: robot ma login do Waszego systemu</h2>
-          <p class="body-2">To zwykle pierwsze pytanie, jakie słyszymy, i słusznie. Robot loguje się na osobne konto
+          <p class="body-2">O bezpieczeństwo klienci pytają zwykle najpierw. I słusznie. Robot loguje się na osobne konto
             techniczne, które zakładacie sami i sami decydujecie, do czego ma dostęp. Ten dostęp odbieracie jednym
             kliknięciem. Umowę powierzenia danych podpisujemy przed startem.</p>
-          <p class="body-2">Wpis do systemu jest ostatnim krokiem. Wszystko, czego nie jesteśmy pewni, zatrzymuje się
-            wcześniej i trafia do człowieka. Każdy wpis ma log z linkiem do źródła, więc gdyby coś poszło źle,
-            cofnięcie to jedna operacja.</p>
+          <p class="body-2">Robot wpisuje dane do systemu dopiero na końcu. Wszystko, czego nie jesteśmy pewni, zatrzymujemy wcześniej i przekazujemy człowiekowi. Każdy wpis ma log z linkiem do źródła, więc gdyby coś poszło źle, łatwo go cofnąć.</p>
 
           <h2 id="koszt">Ile kosztuje RPA i ile trwa wdrożenie</h2>
           <p class="body-2">Zacznijcie od listy czynności, przy których ktoś przepisuje dane z jednego miejsca do
             drugiego. Przy każdej zapiszcie, ile razy w miesiącu się zdarza i ile trwa. Koszt policzycie tak:</p>
-          <p class="art-calc">liczba powtórzeń w miesiącu × minuty na jeden raz × koszt godziny pracy</p>
+          <p class="art-calc">liczba powtórzeń w miesiącu × minuty na jedno powtórzenie × koszt godziny pracy</p>
           <p class="body-2">Własne liczby możecie podstawić w <a href="../../#kalkulator">kalkulatorze na naszej
-            stronie głównej</a>. Po drugiej stronie rachunku stoi koszt wdrożenia:</p>
+            stronie głównej</a>. Z drugiej strony jest koszt wdrożenia:</p>
           <ul class="art-list body-2">
             <li><b>Audyt</b> trwa około dwóch dni i kosztuje 1&nbsp;500&nbsp;zł netto. Odliczamy go od wdrożenia.</li>
             <li><b>Wdrożenie</b> zaczyna się od 5&nbsp;000&nbsp;zł netto i trwa od trzech do siedmiu tygodni, zależnie
@@ -445,8 +437,7 @@
     <div class="wrap">
       <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
         <h2 id="cta-h">Opowiedzcie nam o jednym procesie.</h2>
-        <p class="lead" style="max-width: 580px;">W 24 godziny wracamy z pomysłem na automatyzację i wyliczeniem
-          korzyści. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+        <p class="lead" style="max-width: 580px;">W ciągu 24 godzin odezwiemy się z pomysłem na automatyzację i wyliczeniem, ile możecie zyskać. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
         <a class="btn btn-primary glow" href="../../kontakt/">Umów bezpłatną konsultację</a>
         <p class="row small cta-contacts">
           <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
@@ -466,8 +457,7 @@
             <img src="../../assets/logo.png" alt="" width="24" height="24">
             <span class="brand-word" style="font-size: 22px;">fluinty.</span>
           </a>
-          <p style="font-size: 14px; color: #8FB0CC; line-height: 1.6;">Agencja automatyzacji AI dla polskich MŚP.
-            Katowice.</p>
+          <p style="font-size: 14px; color: #8FB0CC; line-height: 1.6;">Automatyzujemy procesy w polskich MŚP. Jesteśmy z Katowic.</p>
         </div>
 
         <div>

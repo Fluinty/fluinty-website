@@ -27,7 +27,7 @@
   </script>
 
   <title>Bezpieczeństwo danych przy AI: 5 wariantów i ich koszt | Fluinty</title>
-  <meta name="description" content="Gdzie trafiają dane, kiedy firma używa AI: API, chmura w UE, hybryda, własny serwer, model u Was. Ile kosztuje każdy poziom ochrony i kiedy przestaje się opłacać.">
+  <meta name="description" content="Wyjaśniamy, dokąd trafiają dane, kiedy firma korzysta z AI: przez API, w chmurze w UE, w hybrydzie, na własnym serwerze albo na modelu postawionym u Was. Piszemy też, ile kosztuje każdy poziom ochrony i kiedy dokładanie zabezpieczeń przestaje się opłacać.">
   <link rel="canonical" href="https://fluinty.pl/blog/bezpieczenstwo-danych-ai/">
 
   <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:url" content="https://fluinty.pl/blog/bezpieczenstwo-danych-ai/">
   <meta property="og:title" content="Bezpieczeństwo danych przy AI: 5 wariantów i ich koszt | Fluinty">
-  <meta property="og:description" content="Gdzie trafiają dane, kiedy firma używa AI: API, chmura w UE, hybryda, własny serwer, model u Was. Ile kosztuje każdy poziom ochrony i kiedy przestaje się opłacać.">
+  <meta property="og:description" content="Wyjaśniamy, dokąd trafiają dane, kiedy firma korzysta z AI: przez API, w chmurze w UE, w hybrydzie, na własnym serwerze albo na modelu postawionym u Was. Piszemy też, ile kosztuje każdy poziom ochrony i kiedy dokładanie zabezpieczeń przestaje się opłacać.">
   <meta property="og:image" content="https://fluinty.pl/assets/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -218,7 +218,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Czy AI jest bezpieczne dla danych firmy? Pięć wariantów, od API po model u Was",
-    "description": "Gdzie trafiają dane, kiedy firma używa AI: API, chmura w UE, wariant hybrydowy, własny serwer, model u Was. Ile kosztuje każdy poziom ochrony i kiedy dodatkowa izolacja przestaje się opłacać.",
+    "description": "Wyjaśniamy, dokąd trafiają dane, kiedy firma korzysta z AI: przez API, w chmurze w UE, w wariancie hybrydowym, na własnym serwerze albo na modelu postawionym u Was. Piszemy też, ile kosztuje każdy poziom ochrony i kiedy dokładanie zabezpieczeń przestaje się opłacać.",
     "inLanguage": "pl-PL",
     "datePublished": "2026-10-03",
     "dateModified": "2026-10-03",
@@ -267,15 +267,12 @@
         </p>
 
         <p class="lead" style="max-width: 800px;">To pytanie pada prawie na każdym naszym spotkaniu: co się dzieje
-          z naszymi danymi, kiedy nasze rozwiązanie korzysta z AI? Zwykle zadaje je firma, która od lat trzyma całą pocztę
+          z naszymi danymi, kiedy Wasz automat korzysta z AI? Zwykle zadaje je firma, która od lat trzyma całą pocztę
           w Google albo w Microsoft 365. Opisujemy pięć wariantów, od najprostszego do najbardziej odizolowanego,
-          ile każdy kosztuje i w którym momencie dokładanie kolejnych zabezpieczeń przestaje mieć sens.</p>
+          ile każdy kosztuje i od którego momentu dokładanie kolejnych zabezpieczeń przestaje się opłacać.</p>
         <div class="art-short stack-s" style="max-width: 800px;">
           <p class="eyebrow">W skrócie</p>
-          <p>Płatne API dużych dostawców nie uczy modeli na danych firm, a umowa powierzenia obejmuje je tak samo jak
-            Waszą skrzynkę w chmurze. Model u siebie daje pełną izolację, ale kosztuje wielokrotnie więcej i zwykle
-            gorzej czyta dokumenty. Dla większości procesów w MŚP wystarcza API plus wysyłanie do modelu tylko tego
-            fragmentu, który jest potrzebny.</p>
+          <p>Duzi dostawcy nie uczą modeli na danych, które firmy wysyłają przez płatne API, a umowa powierzenia obejmuje te dane tak samo jak Waszą skrzynkę w chmurze. Jeśli postawicie model u siebie, dane nigdzie nie wyjdą, ale zapłacicie wielokrotnie więcej, a model zwykle gorzej czyta dokumenty. Większości procesów w MŚP wystarczy API, jeśli do modelu trafia tylko potrzebny fragment dokumentu.</p>
         </div>
       </div>
 
@@ -284,7 +281,7 @@
           style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
           <p class="eyebrow">W tym tekście</p>
           <ol>
-            <li><a href="#czat-a-api">Czat w przeglądarce to nie API</a></li>
+            <li><a href="#czat-a-api">Czat w przeglądarce i API to dwie różne usługi</a></li>
             <li><a href="#co-trafia">Co naprawdę trafia do modelu</a></li>
             <li><a href="#warianty">Pięć wariantów ochrony danych</a></li>
             <li><a href="#koszt">Ile kosztuje każdy poziom</a></li>
@@ -293,8 +290,7 @@
             <li><a href="#u-nas">Jak to wygląda u nas</a></li>
             <li><a href="#pytania">Częste pytania</a></li>
           </ol>
-          <p class="small" style="border-top: 1px solid var(--line); padding-top: 16px; color: var(--text-3);">Warunki
-            dostawców na 3 października 2026.</p>
+          <p class="small" style="border-top: 1px solid var(--line); padding-top: 16px; color: var(--text-3);">Opisujemy warunki dostawców według stanu na 3 października 2026.</p>
         </aside>
 
         <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
@@ -304,7 +300,7 @@
             w przeglądarce to usługi dla konsumentów. W darmowych i prywatnych kontach rozmowy mogą służyć do
             ulepszania modeli, chyba że ktoś to wyłączy w ustawieniach. Jeśli pracownik wkleja tam umowę z klientem,
             obawa jest uzasadniona.</p>
-          <p class="body-2">Rozwiązania, które wdrażamy, łączą się z modelami inaczej: przez firmowe API, na podstawie
+          <p class="body-2">Automaty, które wdrażamy, łączą się z modelami inaczej: przez firmowe API, na podstawie
             umowy z dostawcą. Tu zasady są odwrotne. OpenAI nie używa danych przesłanych przez API do trenowania
             modeli, chyba że klient sam się na to zgodzi
             (<a href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener">zasady danych OpenAI
@@ -314,14 +310,13 @@
             domyślnie nie uczą się na danych firmy.</p>
 
           <h2 id="co-trafia">Co naprawdę trafia do modelu</h2>
-          <p class="body-2">Drugie nieporozumienie dotyczy ilości. Wdrożone rozwiązanie nie wysyła do modelu całej skrzynki ani
-            całego dysku. Wysyła fragment, z którego trzeba coś odczytać: treść jednego maila z zamówieniem, jedną
+          <p class="body-2">Drugie nieporozumienie dotyczy ilości. Wdrożony automat nie wysyła do modelu całej skrzynki ani całego dysku. Wysyła fragment, z którego trzeba coś odczytać: treść jednego maila z zamówieniem, jedną
             fakturę, jedno zgłoszenie reklamacyjne. Resztę robią zwykłe reguły, które działają na naszym serwerze
             i z AI nie mają nic wspólnego.</p>
 
           <figure class="viz" data-viz>
             <div class="viz-scroll">
-            <svg viewBox="0 0 680 300" role="img" aria-label="Mail z zamówieniem ma kilkanaście linii. Rozwiązanie zaznacza cztery pola: klienta, indeks, ilość i termin. Tylko te cztery pola trafiają do modelu AI, a wynik wraca do arkusza. Reszta maila zostaje u Was.">
+            <svg viewBox="0 0 680 300" role="img" aria-label="Mail z zamówieniem ma kilkanaście linii. Automat zaznacza cztery pola: klienta, indeks, ilość i termin. Tylko te cztery pola trafiają do modelu AI, a wynik wraca do arkusza. Reszta maila zostaje u Was.">
               <rect x="10" y="10" width="300" height="280" rx="12" fill="#fff" stroke="#E2E8F0"></rect>
               <text class="t-h" x="28" y="38">Mail z zamówieniem</text>
               <text class="t" x="28" y="58">od: zakupy@przyklad.example</text>
@@ -361,48 +356,39 @@
               wychodzą. Firma i dane są zmyślone.</figcaption>
           </figure>
 
-          <p class="body-2">Zasada jest prosta: im mniej trafia do modelu, tym mniej jest do ochrony. Tam, gdzie
+          <p class="body-2">Im mniej trafia do modelu, tym mniej trzeba chronić. Tam, gdzie
             wystarczą reguły, na przykład przy wyliczeniu daty wysyłki albo dopasowaniu faktury po numerze zlecenia,
             AI nie bierze udziału wcale.</p>
 
           <h2 id="warianty">Pięć wariantów ochrony danych przy AI</h2>
-          <p class="body-2">Od najprostszego do najbardziej odizolowanego. Wszystkie są legalne i wszystkie da się
+          <p class="body-2">Ułożyliśmy je od najprostszego do najbardziej odizolowanego. Wszystkie są legalne i wszystkie da się
             pogodzić z RODO. Różnią się tym, kto poza Wami widzi dane, ile to kosztuje i jak dobrze model czyta
             dokumenty.</p>
 
           <h3 id="w-api">1. Model przez płatne API dostawcy</h3>
-          <p class="body-2">Najczęściej stosowany wariant, także u nas. Fragment dokumentu idzie do modelu przez API,
-            wynik wraca. Dostawca nie uczy na tych danych modeli, ale przechowuje je przez ograniczony czas, żeby
-            wykrywać nadużycia: OpenAI zwykle do 30 dni, Google przy Gemini API do 55 dni. Wybrane firmy mogą
-            u OpenAI wnioskować o całkowity brak przechowywania. Dane mogą być przetwarzane w USA. Taki transfer
-            jest zgodny z RODO dzięki unijno-amerykańskim ramom ochrony danych, a kto chce, może u OpenAI wybrać
-            przetwarzanie w Europie, po akceptacji i za dopłatą 10%.</p>
+          <p class="body-2">Ten wariant stosuje się najczęściej, także u nas. Fragment dokumentu idzie do modelu przez API, a wynik wraca. Dostawca nie uczy na tych danych modeli, ale przechowuje je przez ograniczony czas, żeby
+            wykrywać nadużycia: OpenAI zwykle do 30 dni, Google przy Gemini API do 55 dni. Wybrane firmy mogą poprosić OpenAI, żeby w ogóle nie przechowywało ich danych. Dane mogą być przetwarzane w USA. Taki transfer
+            jest zgodny z RODO dzięki unijno-amerykańskim ramom ochrony danych, a kto chce, może u OpenAI wybrać przetwarzanie w Europie. Wymaga to akceptacji OpenAI i kosztuje 10% więcej.</p>
 
           <h3 id="w-chmura">2. Model w chmurze w UE, na umowie firmowej</h3>
-          <p class="body-2">Te same modele, uruchomione w regionie europejskim przez Microsoft Azure albo Amazon Web
-            Services, na przykład we Frankfurcie. Działa w ramach umowy firmowej z dostawcą chmury, z umową
-            powierzenia i bez trenowania modeli na Waszych danych. Wybierają go firmy, które i tak mają już podpisane
+          <p class="body-2">To te same modele, uruchomione w regionie europejskim przez Microsoft Azure, Amazon Web Services albo Google Cloud, na przykład we Frankfurcie. Wariant działa na umowie firmowej z dostawcą chmury. Jest umowa powierzenia, a dostawca nie trenuje modeli na Waszych danych. Wybierają go firmy, które i tak mają już podpisane
             umowy z Microsoftem albo Amazonem i chcą mieć wszystko w jednym miejscu.</p>
 
           <h3 id="w-hybryda">3. Wariant hybrydowy: maskowanie danych przed wysłaniem</h3>
           <p class="body-2">Zanim tekst trafi do modelu, mały model działający na naszym serwerze wyszukuje w nim
             dane osobowe i zamienia je na znaczniki: PESEL na <code>[PESEL_1]</code>, adres na
-            <code>[ADRES_2]</code>. Duży model w chmurze pracuje na tekście ze znacznikami, a w odpowiedzi znaczniki
-            wracają do prawdziwych wartości dopiero po naszej stronie.</p>
+            <code>[ADRES_2]</code>. Duży model w chmurze pracuje na tekście ze znacznikami, a gdy wraca odpowiedź, mały model u nas wstawia z powrotem prawdziwe dane.</p>
           <p class="body-2">Tak zbudowaliśmy asystenta dla kancelarii prawnej, który odpowiada na pytania o akta sprawy
-            karnej liczące 878 stron. PESEL-e, adresy i telefony w bazie fragmentów oraz w pytaniach wysyłanych do
-            modelu są zastąpione znacznikami. Model widzi treść akt, ale nie widzi, kogo dotyczą.</p>
+            karnej liczące 878 stron. W bazie fragmentów i w pytaniach do modelu zamieniamy PESEL-e, adresy i telefony na znaczniki. Model widzi treść akt, ale nie widzi, kogo dotyczą.</p>
 
           <h3 id="w-serwer">4. Model otwarty na wynajętym serwerze w UE</h3>
-          <p class="body-2">Model otwarty, na przykład Llama, Mistral albo polski Bielik, uruchomiony na serwerze
-            z kartą graficzną, wynajętym tylko dla Was. Dane nie przechodzą przez żadnego dostawcę AI. Przechodzą
+          <p class="body-2">Model otwarty, na przykład Llama, Mistral albo polski Bielik, działa na serwerze z kartą graficzną wynajętym tylko dla Was. Dane nie przechodzą przez żadnego dostawcę AI. Przechodzą
             za to przez dostawcę serwera, więc umowa powierzenia z nim też jest potrzebna. Nie kupujecie sprzętu,
             ale płacicie co miesiąc za serwer, który pracuje także wtedy, gdy nie ma żadnych dokumentów do
             odczytania.</p>
 
           <h3 id="w-onprem">5. Model u Was (on-premise)</h3>
-          <p class="body-2">Model otwarty działa na Waszym sprzęcie, w Waszej serwerowni. Żadne dane nie opuszczają
-            firmy. To najwyższy poziom izolacji i jednocześnie najdroższy: karta graficzna, na której sensownie
+          <p class="body-2">Model otwarty działa na Waszym sprzęcie, w Waszej serwerowni. Dane nie wychodzą poza firmę. To najwyższy poziom izolacji i jednocześnie najdroższy: karta graficzna, na której sensownie
             działa duży model otwarty, kosztuje kilkadziesiąt tysięcy złotych, a do tego dochodzi prąd, chłodzenie
             i ktoś, kto o to dba.</p>
 
@@ -424,7 +410,7 @@
 
           <h2 id="koszt">Ile kosztuje każdy poziom ochrony</h2>
           <p class="body-2">Na wykresie zestawiliśmy warianty w tej samej skali. Liczby są orientacyjne, chodzi
-            o proporcje. Ochrona rośnie powoli, a koszt rośnie skokami. Do tego modele otwarte, które da się
+            o proporcje. Każdy kolejny wariant chroni dane tylko trochę lepiej, a koszt potrafi skoczyć kilkukrotnie. Na dodatek modele otwarte, które da się
             uruchomić u siebie, gorzej radzą sobie z nieczytelnym skanem czy zamówieniem w nietypowym układzie.</p>
 
           <figure class="viz">
@@ -455,12 +441,10 @@
                 <div class="ladder-bars"><div class="bar bar-iso"><i style="--w: 100%;"></i></div><div class="bar bar-cost"><i style="--w: 100%;"></i></div><div class="bar bar-q"><i style="--w: 60%;"></i></div></div>
               </div>
             </div>
-            <figcaption>Skala od 1 do 10, nasza ocena. Między wariantem 3 a 5 izolacja rośnie o dwa punkty, a koszt
-              ponad trzykrotnie.</figcaption>
+            <figcaption>Oceniamy w skali od 1 do 10. Wariant 5 dostaje za izolację dwa punkty więcej niż wariant 3, a kosztuje ponad trzy razy tyle.</figcaption>
           </figure>
 
-          <p class="body-2">Przejście z API na model u siebie kosztuje więc najwięcej i daje najmniej, jeśli
-            porównać to z wariantem hybrydowym. Model u Was ma sens, gdy przepisy albo umowa z Waszym klientem wprost
+          <p class="body-2">Model u siebie kosztuje ponad trzy razy więcej niż wariant hybrydowy, a chroni dane tylko trochę lepiej. Model u Was opłaca się wtedy, gdy przepisy albo umowa z Waszym klientem wprost
             zabraniają wysyłania danych na zewnątrz. Sama obawa to za mało, żeby tyle za niego płacić.</p>
 
           <h2 id="poczta">Wasza poczta od dawna jest w chmurze</h2>
@@ -468,10 +452,8 @@
             w Google Workspace albo w Microsoft 365. Cała korespondencja z klientami, wszystkie załączniki, umowy
             i faktury od lat leżą na serwerach tych firm, na podstawie ich umowy powierzenia. Nikt się tym nie
             martwi, bo to sprawdzona usługa z rozsądną umową.</p>
-          <blockquote class="art-quote">Skrzynka z całą korespondencją leży w chmurze. Do modelu nasze rozwiązanie wysyła
-            jeden mail.</blockquote>
-          <p class="body-2">Rozwiązanie, które czyta faktury przez Gemini, wysyła jeden dokument do tej samej firmy, która
-            już przechowuje Waszą skrzynkę, na podobnych zasadach. Ryzyko wzrasta niewiele, a często prawie wcale.
+          <blockquote class="art-quote">Skrzynka z całą korespondencją leży w chmurze. Do modelu nasz automat wysyła jeden mail.</blockquote>
+          <p class="body-2">Automat, który czyta faktury przez Gemini, wysyła jeden dokument do tej samej firmy, która już przechowuje Waszą skrzynkę, i to na podobnych zasadach. Ryzyko rośnie niewiele, a często prawie wcale.
             Warto o tym pomyśleć, zanim wydacie kilkadziesiąt tysięcy złotych na serwer, który ma chronić jeden
             fragment z tej skrzynki.</p>
           <p class="body-2">Większe ryzyko zwykle siedzi gdzie indziej. Pracownik wkleja umowę do prywatnego czatu,
@@ -490,19 +472,16 @@
 
           <h2 id="u-nas">Jak to wygląda u nas</h2>
           <ul class="art-list body-2">
-            <li>Wdrożenia działają na naszym serwerze n8n w Niemczech, w centrum danych Hetznera. Na życzenie stawiamy
-              instancję u Was.</li>
-            <li>Korzystamy wyłącznie z płatnych modeli przez API. Dobieramy model do zadania, a nie jeden do
-              wszystkiego.</li>
-            <li>Do modelu trafia tylko fragment potrzebny do odczytu. Resztę robią reguły na naszym serwerze.</li>
-            <li>Dostęp dostajemy przez konto techniczne tylko do skrzynki i systemu, który obsługuje proces. Odbieracie
-              go jednym kliknięciem.</li>
+            <li>Wdrożenia działają na naszym serwerze n8n w Niemczech, w centrum danych Hetznera. Jeśli wolicie, stawiamy je na Waszym serwerze.</li>
+            <li>Korzystamy wyłącznie z płatnych modeli przez API. Model dobieramy do zadania i nie używamy jednego do wszystkiego.</li>
+            <li>Do modelu wysyłamy tylko fragment, który trzeba odczytać. Resztą zajmują się reguły na naszym serwerze.</li>
+            <li>Pracujemy na koncie technicznym, które ma dostęp tylko do skrzynki i do systemu obsługującego proces. Możecie nam ten dostęp odebrać jednym kliknięciem.</li>
             <li>Każdy odczyt i każdy wpis ma ślad w logu.</li>
             <li>Przed startem podpisujemy umowę powierzenia przetwarzania danych.</li>
           </ul>
           <p class="body-2">Który wariant wybrać, ustalamy po <a href="../../#cennik">audycie</a>, kiedy znamy
             dokumenty, systemy i Wasze umowy z klientami. Czasem okazuje się, że dany proces w ogóle nie potrzebuje
-            AI. Przykłady procesów, które przejęliśmy, są w tekście
+            AI. Przykłady procesów, które przejęliśmy, opisujemy w tekście
             <a href="../../blog/automatyzacja-biznesu/">Automatyzacja biznesu w MŚP</a>.</p>
 
           <h2 id="pytania">Częste pytania o bezpieczeństwo danych przy AI</h2>
@@ -527,7 +506,7 @@
             </details>
             <details>
               <summary>
-                <h3>Gdzie fizycznie trafiają dane?</h3>
+                <h3>Dokąd fizycznie trafiają dane?</h3>
                 <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
               </summary>
               <div class="answer">Nasze wdrożenia działają w Niemczech. Fragment wysyłany do modelu trafia do
@@ -590,7 +569,7 @@
       <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
         <h2 id="cta-h">Porozmawiajmy o Waszych danych.</h2>
         <p class="lead" style="max-width: 580px;">Pokażemy, co dokładnie trafiłoby do modelu w Waszym procesie
-          i który wariant ma sens. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+          i który wariant się opłaca. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
         <a class="btn btn-primary glow" href="../../kontakt/">Umów bezpłatną konsultację</a>
         <p class="row small cta-contacts">
           <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
@@ -610,8 +589,7 @@
             <img src="../../assets/logo.png" alt="" width="24" height="24">
             <span class="brand-word" style="font-size: 22px;">fluinty.</span>
           </a>
-          <p style="font-size: 14px; color: #8FB0CC; line-height: 1.6;">Agencja automatyzacji AI dla polskich MŚP.
-            Katowice.</p>
+          <p style="font-size: 14px; color: #8FB0CC; line-height: 1.6;">Automatyzujemy procesy w polskich MŚP. Jesteśmy z Katowic.</p>
         </div>
 
         <div>
