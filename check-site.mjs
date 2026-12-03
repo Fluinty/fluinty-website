@@ -1,24 +1,18 @@
-// Sprawdza zbudowane strony: martwe linki, brakujace obrazki, naglowki, zakazane frazy.
+// Sprawdza zbudowane strony: martwe linki, brakujace obrazki, naglowki, zakazane frazy, osoby na stronie.
 // Uruchomienie: node check-site.mjs
-import { readFileSync, existsSync, statSync } from 'node:fs'
-import { dirname, join, normalize } from 'node:path'
+import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs'
+import { dirname, join, normalize, parse } from 'node:path'
 
-const PAGES = [
-  'index.html',
-  'realizacje/eticod/index.html', 'realizacje/iim-marbella/index.html', 'realizacje/art-tim/index.html',
-  'realizacje/holbox/index.html', 'realizacje/bodtech/index.html', 'realizacje/tax-net/index.html',
-  'produkty/fluintydebt/index.html', 'produkty/fluintyfleet/index.html',
-  'ksiegowosc-i-ksef/index.html', 'kontakt/index.html',
-  'blog/index.html', 'blog/zamowienia-z-maili-do-erp/index.html', 'blog/automatyzacja-biznesu/index.html',
-  'blog/odbieranie-faktur-ksef/index.html', 'blog/bezpieczenstwo-danych-ai/index.html', 'blog/wezwanie-do-zaplaty-przypomnienie-o-platnosci/index.html', 'zespol/adam-nelip/index.html', 'zespol/patryk-bielecki/index.html',
-  'polityka-prywatnosci/index.html', 'dziekujemy/index.html', '404.html',
-  'en/index.html', 'en/case-studies/eticod/index.html', 'en/case-studies/iim-marbella/index.html', 'en/case-studies/art-tim/index.html',
-  'en/case-studies/holbox/index.html', 'en/case-studies/bodtech/index.html', 'en/case-studies/tax-net/index.html',
-  'en/products/fluintydebt/index.html', 'en/products/fluintyfleet/index.html', 'en/contact/index.html',
-  'en/blog/index.html', 'en/blog/email-orders-into-erp/index.html', 'en/blog/receiving-invoices-in-ksef/index.html', 'en/thank-you/index.html', 'en/privacy-policy/index.html',
-]
+// Strony bierzemy z listy w build.mjs, zeby nowa strona albo wpis nie wypadly ze sprawdzania
+const PAGES = [...readFileSync('build.mjs', 'utf8').matchAll(/\bout:\s*'([^']+)'/g)].map((m) => m[1])
 
 const BANNED = [/Sistrade/i, /LUXE/, /Tax-Libris/i, /440 tys/i, /7\s*900/, /24\s*900/, /39 zł\s*\/\s*pojazd/i, /potwierdził klient/i, /potwierdzone przez klienta/i, /Kontakt referencyjny/i, /reference contact at the client/i]
+
+// Osoby, ktore moga wystepowac na stronie: karty w sekcji zespolu, autorzy wpisow, podstrony w zespol/
+// i zdjecia w assets/zespol/. Zanim ktos nowy pojawi sie na stronie, dopisujemy go tutaj.
+const OSOBY = ['Adam Nelip']
+const slug = (s) => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+const SLUGI = OSOBY.map(slug)
 
 let bad = 0
 const note = (page, msg) => { console.log(`  ! ${page}: ${msg}`); bad++ }
@@ -59,6 +53,21 @@ for (const page of PAGES) {
   }
   // alt przy obrazkach
   for (const m of html.matchAll(/<img(?![^>]*\balt=)[^>]*>/g)) note(page, `img bez alt: ${m[0].slice(0, 70)}`)
+
+  // osoby: autor w danych strukturalnych, karty w sekcji zespolu, podpis "Imie Nazwisko · 5 min"
+  const osoby = [
+    ...[...html.matchAll(/"@type":\s*"Person"[^}]*?"name":\s*"([^"]+)"/g)].map((m) => m[1]),
+    ...[...html.matchAll(/<div class="(?:[^"]*\s)?home-person(?:\s[^"]*)?">[\s\S]*?<h3>(?:<a[^>]*>)?([^<]+)/g)].map((m) => m[1]),
+    ...[...html.matchAll(/>\s*([A-ZĄĆĘŁŃÓŚŹŻ]\p{Ll}+(?:[ -][A-ZĄĆĘŁŃÓŚŹŻ][\p{Ll}'-]+)+)\s*(?:<\/a>\s*)?&middot;\s*\d+\s*min/gu)].map((m) => m[1]),
+  ]
+  for (const o of new Set(osoby.map((s) => s.trim()))) if (!OSOBY.includes(o)) note(page, `osoba spoza listy OSOBY: ${o}`)
+  for (const m of html.matchAll(/href="[^"]*zespol\/([a-z0-9-]+)\/?"/g)) if (!SLUGI.includes(m[1])) note(page, `link do podstrony spoza listy OSOBY: zespol/${m[1]}/`)
+}
+
+// podstrony i zdjecia zespolu
+for (const [dir, rodzaj] of [['zespol', 'podstrona'], ['assets/zespol', 'zdjecie']]) {
+  if (!existsSync(dir)) continue
+  for (const f of readdirSync(dir)) if (!SLUGI.includes(parse(f).name)) note(dir, `${rodzaj} spoza listy OSOBY: ${f}`)
 }
 
 console.log(bad === 0 ? `\nOK: ${PAGES.length} stron bez problemow` : `\nznalezione problemy: ${bad}`)
