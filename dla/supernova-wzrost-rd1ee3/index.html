@@ -506,6 +506,22 @@ tr.hl.lit th,tr.hl.lit td{background:var(--teal-soft)}
 @keyframes secgo{0%,8%{transform:translateX(0);opacity:1}45%,55%{transform:translateX(100px);opacity:1}92%,100%{transform:translateX(0);opacity:1}}
 @keyframes secin{0%,8%{transform:translateX(0)}45%,55%{transform:translateX(34px)}92%,100%{transform:translateX(0)}}
 /* ---------- koniec wspólnego slajdu 3 ---------- */
+/* ---------- 5 rejestrator i AI: cztery wiersze, po prawej to, co dokłada AI ---------- */
+.cmp{margin-top:34px}
+.cr{display:grid;grid-template-columns:250px 1fr 1.12fr;column-gap:34px;border-top:1px solid var(--line)}
+.cr h3{font:700 23px/1.2 var(--display);letter-spacing:-.01em;padding:22px 0}
+.cr p{font-size:20px;line-height:1.4;color:#34475A;padding:20px 0}
+.cr p i{display:none}
+.cr .ai{background:var(--card);border-left:4px solid var(--teal);color:var(--ink);font-weight:500;padding-left:26px;padding-right:24px}
+.cr.ch{border-top:0;font:500 14px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cr.ch span{padding:15px 0}
+.cr.ch .ai{color:var(--teal-ink);padding-left:26px;border-top-right-radius:6px}
+.cr:last-child .ai{border-bottom-right-radius:6px}
+.slide.play .cr{animation:dup .55s cubic-bezier(.3,.6,.2,1) both}
+.slide.play .cr:nth-child(2){animation-delay:.12s}
+.slide.play .cr:nth-child(3){animation-delay:.24s}
+.slide.play .cr:nth-child(4){animation-delay:.36s}
+.slide.play .cr:nth-child(5){animation-delay:.48s}
 /* ---------- szablon wzrost: fakty, dźwignie, panel, tygodnie, oferta ---------- */
 @keyframes dgrowy{from{transform:scaleY(0)}}
 @keyframes dgrowx{from{transform:scaleX(0)}}
@@ -773,6 +789,14 @@ tr.hl.lit th,tr.hl.lit td{background:var(--teal-soft)}
   .sec-card p{font-size:16px}
   .sec-foot{font-size:16.5px}
   .gf4{grid-template-columns:1fr;gap:12px;margin-top:24px}
+  .cmp{margin-top:20px}
+  .cr.ch{display:none}
+  .cr{grid-template-columns:1fr;padding:18px 0 20px}
+  .cr h3{padding:0;font-size:21px}
+  .cr p{padding:10px 0 0;font-size:17px}
+  .cr p i{display:block;font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .cr .ai,.cr:last-child .ai{margin-top:12px;padding:14px 16px;border-radius:0 6px 6px 0}
+  .cr .ai i{color:var(--teal-ink)}
   .gfc{min-height:0}
   .gfc .n{font-size:52px}
   .gbar{font-size:18px;padding:18px 18px}
@@ -802,6 +826,10 @@ tr.hl.lit th,tr.hl.lit td{background:var(--teal-soft)}
   .d-row{grid-template-columns:1fr 1fr;gap:6px 10px}
   .d-row b{grid-column:1/-1}
   .d-row .d-fit,.d-row .d-flag{grid-column:1/-1}
+  .d-ct{flex-wrap:wrap}
+  .d-leg{display:block;white-space:normal;font-size:10.5px;line-height:1.6}
+  .d-leg i{margin:0 5px 0 0}
+  .d-leg .l2{margin-left:10px}
   .d-th{display:none}
   .d-tr{grid-template-columns:1fr 1fr;gap:8px 12px}
   .d-tr b{grid-column:1/-1}
@@ -978,11 +1006,11 @@ tr.hl.lit th,tr.hl.lit td{background:var(--teal-soft)}
       <div class="mid">
         <div class="eyebrow" id="coverWhen">Dla Supernova Group · grudzień 2026</div>
         <h1>Supernova Group<br><span class="x">×</span> Fluinty</h1>
-        <p class="sub">Rano kierownik dostaje listę spraw z&nbsp;wczorajszych odbić</p>
+        <p class="sub">Co rano kierownik dostaje mailem listę tego, co wczoraj nie zgadzało się z&nbsp;grafikiem</p>
       </div>
-      <p class="who" id="coverWho"><b>Adam Nelip</b>, Fluinty<br>Zapytaliście, czy AI może pomóc w&nbsp;codziennej analizie danych z&nbsp;rejestratora czasu pracy. Pokazujemy, jak to może wyglądać.</p>
+      <p class="who" id="coverWho"><b>Adam Nelip</b>, Fluinty<br>Pytaliście, czy AI może codziennie analizować dane z&nbsp;rejestratora czasu pracy. Może. Na kolejnych slajdach pokazujemy, jak mogłoby to u&nbsp;Was wyglądać.</p>
     </div>
-    <figure class="tfig" id="coverFig" role="img" aria-label="Przykład na zmyślonych danych: wczorajsze odbicia sześciu osób na tle grafiku. Spóźnienie, brak wyjścia i nadgodziny są zaznaczone na pomarańczowo. AI składa z nich listę na dziś, gotową o 7:00.">
+    <figure class="tfig" id="coverFig" role="img" aria-label="Karta z wczorajszymi odbiciami sześciu osób i ich grafikiem. Dane są zmyślone. Spóźnienie, nieodbite wyjście i nadgodziny są zaznaczone na pomarańczowo. Z tych trzech spraw AI układa listę, którą kierownik dostaje o 7:00.">
       <svg class="tcard" viewBox="0 0 592 424" aria-hidden="true">
       <defs><linearGradient id="tfade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0B3D70"/><stop offset=".62" stop-color="#0B3D70" stop-opacity=".5"/><stop offset="1" stop-color="#0B3D70" stop-opacity="0"/></linearGradient><pattern id="thatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#F3ECDD"/><path d="M0 0V7" stroke="#DCCFB6" stroke-width="2.6"/></pattern></defs>
       <rect class="bg" x="0.5" y="0.5" width="591" height="423" rx="10"/>
@@ -1034,7 +1062,7 @@ tr.hl.lit th,tr.hl.lit td{background:var(--teal-soft)}
       <rect class="sch" x="161.4" y="199.0" width="301.5" height="26" rx="4"/>
       <rect class="lv" x="160.1" y="203.0" width="302.8" height="18" rx="3"/>
       </g>
-      <g class="fx fx2"><circle class="qm" cx="462.9" cy="212" r="10"/><text class="qt" x="462.9" y="216.5" text-anchor="middle">?</text><text class="ab" x="472.9" y="196" text-anchor="end">brak wyjścia</text></g>
+      <g class="fx fx2"><circle class="qm" cx="462.9" cy="212" r="10"/><text class="qt" x="462.9" y="216.5" text-anchor="middle">?</text><text class="ab" x="472.9" y="196" text-anchor="end">nieodbite wyjście</text></g>
       <g class="row" style="--r:3">
       <text class="nm" x="24" y="268.5">E.S.</text>
       <rect class="sch" x="123.7" y="251.0" width="301.5" height="26" rx="4"/>
@@ -1056,14 +1084,14 @@ tr.hl.lit th,tr.hl.lit td{background:var(--teal-soft)}
       <div class="tarrow" aria-hidden="true"></div>
       <div class="tlist" aria-hidden="true">
         <div class="tl-h"><span>Lista na dziś</span><b>7:00</b></div>
-        <p class="tl-to">dla kierownika zespołu</p>
+        <p class="tl-to">dla kierownika działu</p>
         <ul>
-          <li><b>J.N.</b>brak wyjścia z&nbsp;poniedziałku</li>
+          <li><b>J.N.</b>nieodbite wyjście w&nbsp;poniedziałek</li>
           <li><b>M.W.</b>spóźnienie 41&nbsp;min</li>
-          <li><b>E.S.</b>3&nbsp;h 20&nbsp;min ponad grafik</li>
+          <li><b>E.S.</b>3&nbsp;h 20&nbsp;min nadgodzin</li>
         </ul>
       </div>
-      <p class="tcap" aria-hidden="true">przykład na zmyślonych danych</p>
+      <p class="tcap" aria-hidden="true">dane są zmyślone</p>
     </figure>
   </div>
 </section>
@@ -1145,48 +1173,49 @@ tr.hl.lit th,tr.hl.lit td{background:var(--teal-soft)}
     Narzędzia to rzeczy, po które pracownik sięga sam, jak w Panelu Fluinty (prezentacja, szkic pisma, zestawienie, pytanie do dokumentów), nie kolejne automaty.
   -->
   <script type="application/json" id="panel-dane">
-{"firma": "Supernova Group", "podpis": "panel firmy", "aktualizacja": "dziś, 7:00", "okresy": [{"id": "m", "nazwa": "Miesiąc", "opis": "listopad"}, {"id": "q", "nazwa": "Kwartał", "opis": "wrzesień do listopada"}], "kpi": {"m": [{"v": "4 z 4", "u": null, "l": "automatyzacji działają bez błędów", "d": "1 czeka na kierownika", "uwaga": true}, {"v": "156", "u": null, "l": "zadań wykonanych automatycznie", "d": "październik: 149"}, {"v": "34", "u": "h", "l": "zaoszczędzonej pracy kadr i kierowników", "d": "prawie tydzień pracy jednej osoby"}, {"v": "3", "u": null, "l": "braki w ewidencji przy zamknięciu miesiąca", "d": "sierpień, przed wdrożeniem: 29"}], "q": [{"v": "4 z 4", "u": null, "l": "automatyzacji działają bez błędów", "d": "1 czeka na kierownika", "uwaga": true}, {"v": "484", "u": null, "l": "zadania wykonane automatycznie", "d": "średnio 161 miesięcznie"}, {"v": "98", "u": "h", "l": "zaoszczędzonej pracy kadr i kierowników", "d": "prawie 2,5 tygodnia pracy jednej osoby"}, {"v": "9", "u": null, "l": "braków w ewidencji przy zamknięciu miesięcy", "d": "kwartał przed wdrożeniem: 86"}]}, "zakladki": [{"id": "automaty", "nazwa": "Automatyzacje", "ikona": "automat", "odznaka": "1", "bloki": [{"typ": "automaty", "tytul": null, "wiersze": [{"nazwa": "Poranna lista dla kierowników", "opis": "sprawdza wczorajsze odbicia, grafik i wnioski, a każdy kierownik dostaje swoją listę", "status": "dziala", "wykonania": {"m": 100, "q": 305}, "ostatnio": "dziś, 7:00", "problem": null}, {"nazwa": "Raport nadgodzin", "opis": "co poniedziałek zestawia nadgodziny działów i spółek od początku roku", "status": "dziala", "wykonania": {"m": 5, "q": 13}, "ostatnio": "pon., 7:15", "problem": null}, {"nazwa": "Przypomnienie o brakującym odbiciu", "opis": "pisze do osoby, której brakuje wejścia albo wyjścia", "status": "dziala", "wykonania": {"m": 46, "q": 151}, "ostatnio": "wczoraj, 17:30", "problem": null}, {"nazwa": "Dane do płac", "opis": "przed zamknięciem miesiąca sprawdza, czy ewidencja jest kompletna", "status": "uwaga", "wykonania": {"m": 5, "q": 15}, "ostatnio": "wczoraj, 16:00", "problem": "2 korekty czekają na akcept kierownika"}]}]}, {"id": "narzedzia", "nazwa": "Narzędzia", "ikona": "narzedzie", "odznaka": null, "bloki": [{"typ": "narzedzia", "tytul": null, "wiersze": [{"nazwa": "Pytanie o czas pracy", "dla": "zarząd i kierownicy", "opis": "Wpisujecie pytanie własnymi słowami i dostajecie odpowiedź z liczbami i tabelą.", "uzycia": {"m": 23, "q": 61}, "przycisk": "Zadaj pytanie", "wynik": "Najwięcej nadgodzin w listopadzie miał dział finansów: 46 h, z tego 31 h w ostatnim tygodniu miesiąca. Tabelę z podziałem na osoby można pobrać do Excela."}, {"nazwa": "Lista korekt przed zamknięciem miesiąca", "dla": "kadry", "opis": "Pod koniec miesiąca klikacie i dostajecie listę wszystkiego, co trzeba poprawić przed wysłaniem danych do płac.", "uzycia": {"m": 2, "q": 6}, "przycisk": "Przygotuj listę", "wynik": "3 sprawy: 2 korekty czekają na akcept kierownika, a 1 osoba nie złożyła jeszcze wniosku o korektę."}, {"nazwa": "Szkic wiadomości do pracownika", "dla": "kadry", "opis": "Wybieracie osobę i sprawę, a AI pisze uprzejmy szkic, który sprawdzacie i wysyłacie.", "uzycia": {"m": 14, "q": 39}, "przycisk": "Napisz szkic", "wynik": "Dzień dobry, w rejestratorze brakuje wyjścia z 27 listopada. Prosimy o wniosek o korektę do piątku, żeby dane trafiły do płac na czas. Dziękujemy!"}, {"nazwa": "Podsumowanie miesiąca dla zarządu", "dla": "zarząd", "opis": "Dostajecie jedną stronę: godziny, nadgodziny i nieobecności w każdym dziale oraz krótki komentarz.", "uzycia": {"m": 1, "q": 3}, "przycisk": "Przygotuj", "wynik": "W listopadzie zespół przepracował 8 930 h. Nadgodzin było o 12% mniej niż w październiku, a przy zamknięciu miesiąca zostały 3 braki w ewidencji."}]}]}, {"id": "ewidencja", "nazwa": "Ewidencja", "ikona": "wykres", "odznaka": null, "grupa": "Raporty", "bloki": [{"typ": "wykres", "tytul": "Braki w ewidencji i ile z nich poprawiono w ciągu doby", "serie": ["braki w ewidencji", "poprawione w ciągu doby"], "etykiety": ["gru", "sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis"], "dane": [[44, 39, 42, 36, 40, 35, 38, 33, 41, 38, 41, 37], [9, 7, 10, 6, 8, 9, 7, 6, 8, 30, 36, 33]], "ostatnie": {"m": 1, "q": 3}}, {"typ": "lejek", "tytul": "Od braku w ewidencji do korekty", "etapy": ["braki wykryte", "wnioski o korektę", "korekty zaakceptowane"], "dane": {"m": [37, 36, 34], "q": [116, 112, 107]}}, {"typ": "lista", "tytul": "Najbliżej rocznego limitu nadgodzin", "wiersze": [{"tytul": "E.S., finanse", "kolumny": ["138 ze 150 h", "zostało 12 h"], "pasek": null, "uwaga": "limit już w grudniu"}, {"tytul": "M.K., finanse", "kolumny": ["131 ze 150 h", "zostało 19 h"], "pasek": 87, "uwaga": null}, {"tytul": "A.K., księgowość", "kolumny": ["117 ze 150 h", "zostało 33 h"], "pasek": 78, "uwaga": null}]}]}, {"id": "dzialy", "nazwa": "Działy", "ikona": "ludzie", "odznaka": null, "grupa": "Raporty", "bloki": [{"typ": "tabela", "kolumny": ["Dział", "Czas pracy w % normy", "Nadgodziny", "Braki w ewidencji"], "wiersze": [{"tytul": "Finanse", "opis": "2 osoby mają już ponad 130 ze 150 h rocznego limitu nadgodzin", "komorki": [{"pasek": 104, "limit": 100, "tekst": "104%"}, {"tekst": "46 h"}, {"tekst": "1"}], "uwaga": true}, {"tytul": "Księgowość i podatki", "opis": null, "komorki": [{"pasek": 101, "limit": 100, "tekst": "101%"}, {"tekst": "31 h"}, {"tekst": "0"}], "uwaga": false}, {"tytul": "Dział prawny", "opis": null, "komorki": [{"pasek": 100, "limit": 100, "tekst": "100%"}, {"tekst": "18 h"}, {"tekst": "0"}], "uwaga": false}, {"tytul": "Kadry i administracja", "opis": null, "komorki": [{"pasek": 99, "limit": 100, "tekst": "99%"}, {"tekst": "12 h"}, {"tekst": "1"}], "uwaga": false}, {"tytul": "Marketing", "opis": null, "komorki": [{"pasek": 98, "limit": 100, "tekst": "98%"}, {"tekst": "9 h"}, {"tekst": "1"}], "uwaga": false}]}]}]}
+{"firma": "Supernova Group", "podpis": "panel firmy", "aktualizacja": "dziś, 7:00", "okresy": [{"id": "m", "nazwa": "Miesiąc", "opis": "listopad"}, {"id": "q", "nazwa": "Kwartał", "opis": "wrzesień do listopada"}], "kpi": {"m": [{"v": "4 z 4", "u": null, "l": "automatyzacji działają bez błędów", "d": "1 czeka na kierownika", "uwaga": true}, {"v": "156", "u": null, "l": "zadań wykonanych automatycznie", "d": "październik: 149"}, {"v": "34", "u": "h", "l": "tyle czasu zaoszczędziły kadry i kierownicy", "d": "prawie tydzień pracy jednej osoby"}, {"v": "3", "u": null, "l": "braki w ewidencji przy zamknięciu miesiąca", "d": "sierpień, przed wdrożeniem: 29"}], "q": [{"v": "4 z 4", "u": null, "l": "automatyzacji działają bez błędów", "d": "1 czeka na kierownika", "uwaga": true}, {"v": "484", "u": null, "l": "zadania wykonane automatycznie", "d": "średnio 161 miesięcznie"}, {"v": "98", "u": "h", "l": "tyle czasu zaoszczędziły kadry i kierownicy", "d": "prawie 2,5 tygodnia pracy jednej osoby"}, {"v": "9", "u": null, "l": "braków w ewidencji przy zamknięciu miesięcy", "d": "kwartał przed wdrożeniem: 86"}]}, "zakladki": [{"id": "automaty", "nazwa": "Automatyzacje", "ikona": "automat", "odznaka": "1", "bloki": [{"typ": "automaty", "tytul": null, "wiersze": [{"nazwa": "Poranna lista dla kierowników", "opis": "sprawdza wczorajsze odbicia, grafik i wnioski, a każdy kierownik dostaje swoją listę", "status": "dziala", "wykonania": {"m": 100, "q": 305}, "ostatnio": "dziś, 7:00", "problem": null}, {"nazwa": "Raport nadgodzin", "opis": "co poniedziałek zestawia nadgodziny działów i spółek od początku roku", "status": "dziala", "wykonania": {"m": 5, "q": 13}, "ostatnio": "pon., 7:15", "problem": null}, {"nazwa": "Przypomnienie o brakującym odbiciu", "opis": "rano pisze wiadomość do osoby, która nie odbiła wejścia albo wyjścia", "status": "dziala", "wykonania": {"m": 46, "q": 151}, "ostatnio": "dziś, 7:00", "problem": null}, {"nazwa": "Dane do płac", "opis": "przed zamknięciem miesiąca sprawdza, czy ewidencja jest kompletna", "status": "uwaga", "wykonania": {"m": 5, "q": 15}, "ostatnio": "wczoraj, 16:00", "problem": "2 korekty czekają na akcept kierownika"}]}]}, {"id": "narzedzia", "nazwa": "Narzędzia", "ikona": "narzedzie", "odznaka": null, "bloki": [{"typ": "narzedzia", "tytul": null, "wiersze": [{"nazwa": "Pytanie o czas pracy", "dla": "zarząd i kierownicy", "opis": "Wpisujecie pytanie własnymi słowami i dostajecie odpowiedź z liczbami i tabelą.", "uzycia": {"m": 23, "q": 61}, "przycisk": "Zadaj pytanie", "wynik": "Najwięcej nadgodzin w listopadzie miał dział finansów: 46 h, z tego 31 h w ostatnim tygodniu miesiąca. Tabelę z podziałem na osoby można pobrać do Excela."}, {"nazwa": "Lista korekt przed zamknięciem miesiąca", "dla": "kadry", "opis": "Pod koniec miesiąca jednym kliknięciem dostajecie listę wszystkiego, co trzeba poprawić, zanim dane pójdą do płac.", "uzycia": {"m": 2, "q": 6}, "przycisk": "Przygotuj listę", "wynik": "3 sprawy: 2 korekty czekają na akcept kierownika, a 1 osoba nie złożyła jeszcze wniosku o korektę."}, {"nazwa": "Szkic wiadomości do pracownika", "dla": "kadry", "opis": "Wybieracie osobę i sprawę, a AI pisze uprzejmy szkic, który sprawdzacie i wysyłacie.", "uzycia": {"m": 14, "q": 39}, "przycisk": "Napisz szkic", "wynik": "Dzień dobry, 27 listopada w rejestratorze brakuje odbicia przy wyjściu. Prosimy o wniosek o korektę do piątku, żeby dane zdążyły do płac. Dziękujemy!"}, {"nazwa": "Podsumowanie miesiąca dla zarządu", "dla": "zarząd", "opis": "Dostajecie jedną stronę: godziny, nadgodziny i nieobecności w każdym dziale oraz krótki komentarz.", "uzycia": {"m": 1, "q": 3}, "przycisk": "Przygotuj", "wynik": "W listopadzie zespół przepracował 8 930 h. Nadgodzin było o 12% mniej niż w październiku, a przy zamknięciu miesiąca zostały 3 braki w ewidencji."}]}]}, {"id": "ewidencja", "nazwa": "Ewidencja", "ikona": "wykres", "odznaka": null, "grupa": "Raporty", "bloki": [{"typ": "wykres", "tytul": "Braki w ewidencji i ile z nich poprawiono w ciągu doby", "serie": ["braki w ewidencji", "poprawione w ciągu doby"], "etykiety": ["gru", "sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis"], "dane": [[44, 39, 42, 36, 40, 35, 38, 33, 41, 38, 41, 37], [9, 7, 10, 6, 8, 9, 7, 6, 8, 30, 36, 33]], "ostatnie": {"m": 1, "q": 3}}, {"typ": "lejek", "tytul": "Co się dzieje z brakami w ewidencji", "etapy": ["braki wykryte", "wnioski o korektę", "korekty zaakceptowane"], "dane": {"m": [37, 36, 34], "q": [116, 112, 107]}}, {"typ": "lista", "tytul": "Kto jest najbliżej rocznego limitu nadgodzin", "wiersze": [{"tytul": "E.S., finanse", "kolumny": ["138 ze 150 h", "zostało 12 h"], "pasek": null, "uwaga": "dojdzie do limitu jeszcze w grudniu"}, {"tytul": "M.K., finanse", "kolumny": ["131 ze 150 h", "zostało 19 h"], "pasek": 87, "uwaga": null}, {"tytul": "A.K., księgowość", "kolumny": ["117 ze 150 h", "zostało 33 h"], "pasek": 78, "uwaga": null}]}]}, {"id": "dzialy", "nazwa": "Działy", "ikona": "ludzie", "odznaka": null, "grupa": "Raporty", "bloki": [{"typ": "tabela", "kolumny": ["Dział", "Czas pracy w % normy", "Nadgodziny", "Braki w ewidencji"], "wiersze": [{"tytul": "Finanse", "opis": "2 osoby mają już ponad 130 ze 150 h rocznego limitu nadgodzin", "komorki": [{"pasek": 104, "limit": 100, "tekst": "104%"}, {"tekst": "46 h"}, {"tekst": "1"}], "uwaga": true}, {"tytul": "Księgowość i podatki", "opis": null, "komorki": [{"pasek": 101, "limit": 100, "tekst": "101%"}, {"tekst": "31 h"}, {"tekst": "0"}], "uwaga": false}, {"tytul": "Dział prawny", "opis": null, "komorki": [{"pasek": 100, "limit": 100, "tekst": "100%"}, {"tekst": "18 h"}, {"tekst": "0"}], "uwaga": false}, {"tytul": "Kadry i administracja", "opis": null, "komorki": [{"pasek": 99, "limit": 100, "tekst": "99%"}, {"tekst": "12 h"}, {"tekst": "1"}], "uwaga": false}, {"tytul": "Marketing", "opis": null, "komorki": [{"pasek": 98, "limit": 100, "tekst": "98%"}, {"tekst": "9 h"}, {"tekst": "1"}], "uwaga": false}]}]}]}
   </script>
 </section>
 
 <!-- 5 -->
-<section id="s5" class="slide s-gfacts" data-kind="gfacts" aria-label="Z tym wchodzicie w kolejny rok">
-  <div class="eyebrow">Z&nbsp;supernovagroup.pl</div>
-  <h2 class="h2">Z&nbsp;tym wchodzicie w&nbsp;kolejny rok</h2>
-  <div class="gf4">
-    <div class="gfc"><div class="n">500<small>mln euro</small></div><h3>aktywów to Wasz cel na 2027 rok</h3><p>Na stronie piszecie, że w&nbsp;2024 roku grupa zarządzała aktywami wartymi blisko 300 mln euro, a&nbsp;do 2027 roku chcecie dojść do 500 mln.</p><div class="gsrc">supernovagroup.pl/historia i&nbsp;/misja-i-cele</div></div>
-    <div class="gfc"><div class="n">50+</div><h3>spółek obsługuje Supernova Financial Services</h3><p>Ta spółka prowadzi dla całej grupy administrację, finanse, podatki, sprawy prawne i&nbsp;księgowość. Na stronie piszecie, że wspiera dziś ponad 50 spółek.</p><div class="gsrc">supernovagroup.pl/historia</div></div>
-    <div class="gfc"><div class="n">2024</div><h3>rok, w&nbsp;którym skupiliście się na AI</h3><p>W&nbsp;historii grupy piszecie, że w&nbsp;2024 roku skupiliście się na inwestycjach w&nbsp;AI, m.in. w&nbsp;Campus&nbsp;AI i&nbsp;AI&nbsp;Clearing.</p><div class="gsrc">supernovagroup.pl/historia, oś czasu</div></div>
-    <div class="gfc"><div class="n">50+</div><h3>osób w&nbsp;zespole</h3><p>Na stronie piszecie, że przez dwie dekady zbudowaliście międzynarodowy zespół, który liczy dziś ponad 50 osób. W&nbsp;zakładce Ludzie przedstawiacie m.in. dział HR oraz dział finansów i&nbsp;controllingu.</p><div class="gsrc">supernovagroup.pl/historia i&nbsp;/ludzie</div></div>
+<section id="s5" class="slide s-cmp" data-kind="compare" aria-label="Co rejestrator pokazuje już dziś, a co dokłada AI">
+  <div class="eyebrow">Rejestrator czasu pracy</div>
+  <h2 class="h2">Co rejestrator pokazuje już dziś, a&nbsp;co dokłada AI</h2>
+  <div class="cmp">
+    <div class="cr ch"><span></span><span>Rejestrator</span><span class="ai">AI</span></div>
+    <div class="cr"><h3>Poprzedni dzień</h3><p><i>Rejestrator</i>Na liście obecności widzicie, kto się spóźnił, kogo nie było i&nbsp;kto miał urlop.</p><p class="ai"><i>AI</i>O&nbsp;7:00 każdy kierownik dostaje to mailem. Widzi tylko swoich ludzi i&nbsp;tylko to, co się nie zgadza.</p></div>
+    <div class="cr"><h3>Brakujące odbicie</h3><p><i>Rejestrator</i>Na liście obecności widzicie wtedy alert.</p><p class="ai"><i>AI</i>Rano czeka na Was gotowa wiadomość do pracownika. Wystarczy ją wysłać.</p></div>
+    <div class="cr"><h3>Nadgodziny</h3><p><i>Rejestrator</i>Widzicie nadgodziny z&nbsp;każdego dnia.</p><p class="ai"><i>AI</i>Kierownik dowiaduje się wcześniej, że ktoś zbliża się do rocznego limitu.</p></div>
+    <div class="cr"><h3>Pytania zarządu</h3><p><i>Rejestrator</i>Otwieracie raport albo pobieracie go do Excela i&nbsp;szukacie odpowiedzi.</p><p class="ai"><i>AI</i>Pytacie własnymi słowami, a&nbsp;AI podaje liczby i&nbsp;dopisuje krótki komentarz.</p></div>
   </div>
-  <p class="gbar"><b>Rejestrator czasu pracy już macie.</b> Z&nbsp;jego danych AI może co rano wybrać sprawy, którymi trzeba się zająć, i&nbsp;przekazać je każdemu kierownikowi.</p>
+  <p class="gbar"><b>Do rejestratora ktoś musi codziennie zajrzeć, a&nbsp;AI może to zrobić za niego.</b> Rejestrator zostaje ten sam. Na rozmowie zapytamy, jaki macie plan i&nbsp;co jest w&nbsp;nim włączone.</p>
 </section>
 
 <!-- 6 -->
 <section id="s6" class="slide s-lev" data-kind="levers" aria-label="Trzy pomysły dla Was">
   <div class="eyebrow">Trzy pomysły dla Was</div>
-  <h2 class="h2">Przy analizie czasu pracy AI może Wam pomóc w&nbsp;trzech rzeczach</h2>
+  <h2 class="h2">Co AI może zrobić z&nbsp;danymi z&nbsp;rejestratora czasu pracy</h2>
   <div class="lev">
     <div class="lv">
       <div class="lv-top"><span class="i">01 · Automatyzacje</span><svg class="spark" viewBox="0 0 120 40" aria-hidden="true"><path d="M2 34L22 30L42 31L62 22L82 18L102 9L118 4"/></svg></div>
-      <h3>Co rano dostajecie listę spraw z&nbsp;wczoraj</h3>
-      <p>Codziennie o&nbsp;7:00 AI zestawia wczorajsze odbicia z&nbsp;grafikiem i&nbsp;wnioskami urlopowymi i&nbsp;pisze każdemu kierownikowi krótką listę spraw jego zespołu: komu brakuje wyjścia, kto się spóźnił, kto pracował poza grafikiem i&nbsp;kto zbliża się do limitu nadgodzin. Lista przychodzi mailem, więc nikt nie musi zaglądać do rejestratora.</p>
-      <span class="chip">mierzymy: braki w&nbsp;ewidencji poprawione w&nbsp;ciągu doby</span>
+      <h3>Co rano kierownicy dostają listę na dziś</h3>
+      <p>Codziennie o&nbsp;7:00 AI sprawdza w&nbsp;rejestratorze, jak wyglądał poprzedni dzień pracy. Każdy kierownik dostaje mailem krótką listę: kto się spóźnił, kto nie odbił wyjścia, kto został po godzinach i&nbsp;komu kończy się limit nadgodzin. Żeby to wiedzieć, nie trzeba nawet otwierać rejestratora.</p>
+      <span class="chip">mierzymy: ile braków w&nbsp;ewidencji poprawiacie w&nbsp;ciągu doby</span>
     </div>
     <div class="lv">
       <div class="lv-top"><span class="i">02 · Narzędzia dla zespołu</span><svg class="spark" viewBox="0 0 120 40" aria-hidden="true"><path d="M2 20L22 19L42 21L62 18L82 19L102 17L118 16"/><path class="lim" d="M2 14H118"/></svg></div>
       <h3>Pytacie o&nbsp;czas pracy własnymi słowami</h3>
-      <p>Ktoś z&nbsp;zarządu albo kadr pyta na przykład, który dział miał w&nbsp;listopadzie najwięcej nadgodzin albo ile godzin poszło na obsługę każdej spółki. AI odpowiada liczbami z&nbsp;rejestratora i&nbsp;przygotowuje tabelę z&nbsp;krótkim komentarzem, którą można od razu przesłać dalej.</p>
-      <span class="chip">mierzymy: godziny kadr zaoszczędzone na zestawieniach</span>
+      <p>Ktoś z&nbsp;zarządu albo z&nbsp;kadr pyta na przykład, który dział miał w&nbsp;listopadzie najwięcej nadgodzin albo w&nbsp;którym tygodniu miesiąca ludzie najczęściej zostają po godzinach. AI podaje liczby z&nbsp;rejestratora, dokłada tabelę i&nbsp;dwa zdania komentarza. Taką odpowiedź można od razu przesłać dalej.</p>
+      <span class="chip">mierzymy: ile godzin kadry oszczędzają na zestawieniach</span>
     </div>
     <div class="lv">
       <div class="lv-top"><span class="i">03 · Raportowanie</span><svg class="spark" viewBox="0 0 120 40" aria-hidden="true"><path d="M2 30L22 30L42 24L62 24L82 16L102 16L118 8"/></svg></div>
-      <h3>Nadgodziny każdego działu widzicie na jednym ekranie</h3>
-      <p>Co tydzień AI zestawia godziny pracy i&nbsp;nadgodziny każdego działu i&nbsp;każdej spółki od początku roku. Jeśli ktoś w&nbsp;dziale zbliża się do rocznego limitu nadgodzin, AI zaznacza ten dział na pomarańczowo, póki jest jeszcze czas zareagować.</p>
-      <span class="chip">mierzymy: osoby, które przekroczyły limit nadgodzin</span>
+      <h3>Na jednym ekranie widzicie nadgodziny wszystkich działów</h3>
+      <p>Co tydzień AI zestawia godziny i&nbsp;nadgodziny wszystkich działów i&nbsp;spółek od początku roku. Gdy ktoś zbliża się do rocznego limitu nadgodzin, jego dział świeci się na pomarańczowo, a&nbsp;Wy macie jeszcze czas zareagować.</p>
+      <span class="chip">mierzymy: ile osób przekroczyło limit nadgodzin</span>
     </div>
   </div>
-  <p class="lev-foot">Coś podobnego wdrożyliśmy w&nbsp;agencji nieruchomości z&nbsp;Hiszpanii: tam AI co rano mówi handlowcom, jaki mają plan na dziś. Na rozmowie sprawdzimy, który pomysł pasuje do Was najbardziej.</p>
+  <p class="lev-foot">Coś podobnego wdrożyliśmy w&nbsp;agencji nieruchomości z&nbsp;Hiszpanii. Tam AI co rano mówi handlowcom, co mają dziś zrobić. Na rozmowie sprawdzimy, od którego pomysłu najlepiej u&nbsp;Was zacząć.</p>
 </section>
 
 <!-- 7 -->
@@ -1234,7 +1263,7 @@ tr.hl.lit th,tr.hl.lit td{background:var(--teal-soft)}
     <div class="sec-step"><div class="sec-card"><svg class="sec-svg" viewBox="0 0 200 104" role="img" aria-label="Model działa w Waszej firmie, nic nie wychodzi na zewnątrz"><rect class="fb" x="6" y="30" width="64" height="56" rx="6"/><text class="tw" x="38" y="22" text-anchor="middle">Wy</text><rect class="loc" x="40" y="44" width="24" height="28" rx="4"/><text class="tx" x="38" y="100" text-anchor="middle">model u Was</text><circle class="dot t in" cx="16" cy="58" r="6"/><path class="ln" d="M70 58H136" style="opacity:.25"/><path class="mb" d="M150 44L180 72M180 44L150 72" style="opacity:.5"/></svg><span class="sec-n">Poziom 5</span><h3>Model w&nbsp;całości u&nbsp;Was</h3><p>Model działa na Waszym sprzęcie. Nic nie wychodzi poza firmę. Model jest mniejszy i&nbsp;trzeba zapłacić za serwer, ale wszystko macie pod kontrolą.</p><div class="sec-tags"><span class="ok">nic nie wychodzi</span><span>własny serwer</span></div></div><div class="sec-riser"></div></div>
   </div>
   <div class="sec-axis"><span>mniej kontroli</span><i></i><span>więcej kontroli</span></div>
-  <p class="sec-foot"><b>Poziom dobieramy do rodzaju danych.</b> Imiona i&nbsp;nazwiska zamieniamy na znaczniki. AI widzi godziny, grafik i&nbsp;to, że ktoś miał wolne, ale nie wie, dlaczego.</p>
+  <p class="sec-foot"><b>Poziom dobieramy do rodzaju danych.</b> Imiona i&nbsp;nazwiska zamieniamy na znaczniki. AI widzi godziny i&nbsp;grafik, wie też, że ktoś miał wolne, ale nie wie dlaczego.</p>
 </section>
 
 <!-- 9 -->
@@ -1324,7 +1353,7 @@ const PROWADZACY = 'Adam Nelip';
   var whenEl=document.getElementById('coverWhen'); if(whenEl) whenEl.textContent='Dla Supernova Group · grudzień 2026';
   var whoEl=document.getElementById('coverWho'), host=String(PROWADZACY||'').trim();
   if(whoEl){
-    whoEl.innerHTML=(host?'<b></b>, Fluinty':'<b>Fluinty</b>')+'<br>Zapytaliście, czy AI może pomóc w&nbsp;codziennej analizie danych z&nbsp;rejestratora czasu pracy. Pokazujemy, jak to może wyglądać.';
+    whoEl.innerHTML=(host?'<b></b>, Fluinty':'<b>Fluinty</b>')+'<br>Pytaliście, czy AI może codziennie analizować dane z&nbsp;rejestratora czasu pracy. Może. Na kolejnych slajdach pokazujemy, jak mogłoby to u&nbsp;Was wyglądać.';
     if(host) whoEl.querySelector('b').textContent=host;
   }
 
