@@ -114,9 +114,16 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/" />
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://fluinty.pl/blog/audyt-procesow-w-firmie/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <url>
