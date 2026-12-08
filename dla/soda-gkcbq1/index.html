@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Work samples for Soda · Patryk Bielecki</title>
+<script>document.documentElement.className+=" js"</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Geist+Mono:wght@400;500&display=swap&subset=latin-ext">
+<style>
+:root{
+  color-scheme: light;
+  --ink:#141414; --ink-2:#2E2E2E; --muted:#636363; --line:#D4D4D4; --line-2:#ECECEC;
+  --paper:#FFFFFF; --cream:#F3FCEE; --mint-soft:#D1FFF0; --mint-2:#9EFAD2;
+  --mint:#6BFFC1; --green:#12E29D; --green-ink:#008055; --forest:#113227; --forest-2:#1B4535;
+  --coral:#FF808A; --coral-bg:#FFE9EB; --amber:#B56A00; --amber-bg:#FFF3D6;
+  --sans:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Sans","DejaVu Sans",sans-serif;
+  --mono:"Geist Mono",Consolas,"SF Mono","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#E9F8EF;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+table{font:inherit;color:inherit;border-collapse:collapse}
+p,li{text-wrap:pretty}
+a{color:var(--green-ink)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+/* ---------- deck: fixed 1600x900 stage scaled to fit ---------- */
+.deck{position:fixed;inset:0}
+.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;transform:translate(-50%,-50%)}
+.slide{position:absolute;inset:0;background:var(--paper);overflow:hidden;opacity:0;visibility:hidden;padding:72px 96px 104px}
+.slide.active{opacity:1;visibility:visible;z-index:2}
+/* the new slide is wiped in over the old one, which stays put underneath and drifts away */
+.slide.leaving{opacity:1;visibility:visible;z-index:1;pointer-events:none}
+.slide.in-f{animation:wipeF .8s cubic-bezier(.75,0,.2,1) both}
+.slide.in-b{animation:wipeB .8s cubic-bezier(.75,0,.2,1) both}
+@keyframes wipeF{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeB{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.slide.leaving.out-f>*:not(.foot){animation:driftF .8s cubic-bezier(.75,0,.2,1) both}
+.slide.leaving.out-b>*:not(.foot){animation:driftB .8s cubic-bezier(.75,0,.2,1) both}
+@keyframes driftF{to{transform:translateX(-90px);opacity:.25}}
+@keyframes driftB{to{transform:translateX(90px);opacity:.25}}
+/* the wipe edge: a mint band with Soda's three dots riding on it */
+.wiper{position:absolute;top:0;bottom:0;width:18px;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(90deg,var(--green),var(--mint));box-shadow:0 0 40px 6px rgba(107,255,193,.55)}
+.wiper.f{animation:wiperF .8s cubic-bezier(.75,0,.2,1) both}
+.wiper.b{animation:wiperB .8s cubic-bezier(.75,0,.2,1) both}
+@keyframes wiperF{0%{left:100%;opacity:1}96%{opacity:1}100%{left:-18px;opacity:0}}
+@keyframes wiperB{0%{left:-18px;opacity:1}96%{opacity:1}100%{left:100%;opacity:0}}
+.wiper i{position:absolute;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff}
+.wiper i:nth-child(1){top:46%}.wiper i:nth-child(2){top:49%;margin-left:-1px}.wiper i:nth-child(3){top:52%;margin-left:3px}
+.slide.mint{background:linear-gradient(180deg,#C9FBE4 0%,#E4FCEF 55%,#F3FCEE 100%)}
+.slide.forest{background:var(--forest);color:#fff}
+.slide.cream{background:var(--cream)}
+.slide.active .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) .3s both}
+.slide.active .rise.d1{animation-delay:.4s}.slide.active .rise.d2{animation-delay:.5s}.slide.active .rise.d3{animation-delay:.6s}.slide.active .rise.d4{animation-delay:.7s}.slide.active .rise.d5{animation-delay:.8s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes fade{from{opacity:0}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(18,226,157,.6)}100%{box-shadow:0 0 0 9px rgba(18,226,157,0)}}
+@keyframes redact{from{transform:scaleX(0)}}
+@keyframes growx{from{width:0}}
+@keyframes lit{0%,100%{border-color:var(--line);background:#fff}30%,60%{border-color:var(--green);background:var(--mint-soft)}}
+
+/* footer: the current check pulses, the one just passed lands green */
+.slide.active .checks i.now{animation:ring 1.6s ease-out 1s infinite}
+.slide.active .checks i.ok:nth-last-child(1){animation:none}
+/* redaction bars are drawn over the text as you watch */
+.rd{transform-origin:left center}
+.slide.active .rd{animation:redact .45s cubic-bezier(.6,0,.2,1) .9s both}
+.slide.active .blk:nth-child(2) .rd,.slide.active .stg .rd{animation-delay:1.1s}
+
+/* dividers: a giant ghost number slides in behind */
+.div{position:relative;z-index:1}
+.slide.forest .div::after{content:attr(data-n);position:absolute;right:-560px;top:50%;transform:translateY(-50%);font:500 760px/1 var(--mono);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(107,255,193,.16);z-index:-1;pointer-events:none}
+.slide.forest.active .div::after{animation:ghost 1.4s cubic-bezier(.2,.7,.1,1) .2s both}
+@keyframes ghost{from{opacity:0;transform:translate(160px,-50%)}}
+.div .big{display:inline-block;clip-path:inset(0)}
+.slide.active .div .big span{display:inline-block;animation:roll .8s cubic-bezier(.2,.8,.1,1) both}
+.slide.active .div .big span:nth-child(1){animation-delay:.35s}.slide.active .div .big span:nth-child(2){animation-delay:.5s}
+@keyframes roll{from{transform:translateY(105%)}}
+.div .line{display:block;height:4px;width:140px;background:var(--mint);border-radius:2px;margin-top:26px;transform-origin:left}
+.slide.active .div .line{animation:redact .7s cubic-bezier(.6,0,.2,1) .7s both}
+
+/* spec flow: each stage lights up in turn */
+.slide.active .stg{animation:lit 1.4s ease both}
+.slide.active .stg:nth-child(1){animation-delay:1.2s}.slide.active .stg:nth-child(2){animation-delay:1.55s}.slide.active .stg:nth-child(3){animation-delay:1.9s}.slide.active .stg:nth-child(4){animation-delay:2.25s}
+
+/* architecture: a request travels down through every layer */
+.arch{position:relative}
+.packet{position:absolute;left:50%;top:60px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(18,226,157,.25),0 0 24px rgba(18,226,157,.8);opacity:0;z-index:4}
+.slide.active .packet{animation:packet 3.2s cubic-bezier(.5,0,.3,1) 1.6s infinite}
+@keyframes packet{0%{top:60px;opacity:0}6%{opacity:1}22%{top:205px}34%{top:205px}50%{top:385px}60%{top:385px}74%{top:520px}84%{top:600px;opacity:1}92%,100%{top:600px;opacity:0}}
+.gr .chip{display:inline-block;background:#fff;border:1px solid #E9B56B;border-radius:999px;padding:4px 12px;margin:0 6px 8px 0;color:#5c4a2a;font-size:14.5px}
+.slide.active .gr .chip{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+
+/* design: rows slide in, bars fill, labels pop */
+.slide.active .mock tbody tr{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.slide.active .vis i:after{animation:growx 1s cubic-bezier(.2,.7,.2,1) 1.4s both}
+.slide.active .op{animation:pop .4s cubic-bezier(.2,.8,.2,1) 2.1s both}
+
+/* quotes: stars fill one by one */
+.stars span{display:inline-block}
+.slide.active .stars span{animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+
+/* cover: a Soda-style check run over the four samples */
+.run{background:#0F1F19;color:#E7FFF4;border-radius:18px;padding:0;overflow:hidden;box-shadow:0 30px 70px -30px rgba(17,50,39,.55);font:400 16px/1.7 var(--mono)}
+.run .top{display:flex;align-items:center;gap:8px;padding:14px 18px;background:#16302A;color:rgba(231,255,244,.55);font-size:13px;letter-spacing:.04em}
+.run .top i{width:10px;height:10px;border-radius:50%;background:#2F5246}
+.run .top span{margin-left:10px}
+.run pre{margin:0;padding:18px 22px 6px;font:inherit;white-space:pre}
+.run pre .ln{display:block}
+.run .k{color:var(--mint)}.run .c{color:rgba(231,255,244,.45)}.run .s{color:#FFD58A}
+.run .res{padding:6px 22px 20px;border-top:1px solid rgba(255,255,255,.08)}
+.run .res div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;opacity:0}
+.run .res b{font-weight:500;color:var(--green)}
+.run .res .scan{color:rgba(231,255,244,.5)}
+.run .sum{margin-top:10px;padding:10px 14px;border-radius:10px;background:rgba(18,226,157,.14);color:var(--mint);font-weight:500;opacity:0}
+.slide.active .run pre .ln{display:block;animation:typein .35s steps(18) both}
+@keyframes typein{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.slide.active .run .res div{animation:fadein .3s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.slide.active .run .sum{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+
+/* footer: sender -> recipient, and one check per slide (passed = seen) */
+.foot{position:absolute;left:96px;right:96px;bottom:34px;display:flex;align-items:center;justify-content:space-between;gap:24px;font:500 13px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.forest .foot{color:rgba(255,255,255,.6)}
+.foot .route{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.foot .route b{font-weight:500;color:var(--ink)}
+.forest .foot .route b{color:#fff}
+.foot .route svg{height:12px;width:auto;display:block;color:#1C1C1C}
+.forest .foot .route svg{color:#fff}
+.prep svg,.memo svg{color:#1C1C1C}
+.checks{display:flex;gap:7px;align-items:center}
+.checks i{width:10px;height:10px;border-radius:50%;border:1.5px solid #BDBDBD;display:block}
+.checks i.ok{background:var(--green);border-color:var(--green)}
+.checks i.now{background:var(--mint);border-color:var(--green-ink);transform:scale(1.25)}
+.forest .checks i{border-color:rgba(255,255,255,.35)}
+.foot .n{white-space:nowrap}
+
+.eyebrow{font:500 15px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink)}
+.forest .eyebrow{color:var(--mint)}
+.h2{font:650 54px/1.05 var(--sans);letter-spacing:-.03em;margin-top:14px;max-width:1250px;text-wrap:balance}
+.lede{font-size:21px;line-height:1.5;color:var(--muted);margin-top:16px;max-width:980px}
+.forest .lede{color:rgba(255,255,255,.75)}
+.note{border-left:4px solid var(--green);background:var(--cream);padding:14px 20px;font-size:16px;line-height:1.6;color:var(--ink-2);border-radius:0 8px 8px 0}
+.note b{color:var(--ink)}
+.rd{display:inline-block;height:.95em;vertical-align:-.12em;background:#151515;border-radius:3px;width:3.2em}
+.rd.s{width:1.6em}.rd.l{width:5.4em}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:var(--mint-soft);color:var(--forest)}
+.pill.dark{background:var(--forest);color:var(--mint)}
+
+/* ---------- 1 cover ---------- */
+.cover{display:grid;grid-template-columns:1fr 560px;gap:64px;height:100%;align-items:center}
+.prep{display:flex;align-items:center;gap:14px;font:500 14px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.prep svg{height:26px;width:auto}
+.cover h1{font:700 80px/1 var(--sans);letter-spacing:-.045em;margin-top:34px}
+.cover .nw1{white-space:nowrap}
+.cover h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--mint) 62%,var(--mint) 92%,transparent 92%)}
+.cover .lede{font-size:23px;max-width:760px;margin-top:26px;color:var(--ink-2)}
+.memo{background:rgba(255,255,255,.82);border:1px solid rgba(17,50,39,.12);border-radius:18px;padding:30px 32px;box-shadow:0 24px 60px -30px rgba(17,50,39,.35);backdrop-filter:blur(6px)}
+.memo .row{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line-2)}
+.memo .row:last-child{border-bottom:0}
+.memo .k{font:500 13px/1.6 var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.memo .v{font-size:19px;line-height:1.45}
+.memo .v b{font-weight:650}
+.memo .v small{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.memo .v svg{height:20px;width:auto;vertical-align:-3px;margin-right:6px}
+
+/* ---------- 2 request -> answer ---------- */
+.map{margin-top:40px;display:grid;gap:14px}
+.map .r{display:grid;grid-template-columns:300px 60px 1fr 180px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 26px}
+.map .ask{font:500 15px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.map .ask b{display:block;font:600 22px/1.2 var(--sans);letter-spacing:-.01em;text-transform:none;color:var(--ink);margin-top:6px}
+.map .arr{color:var(--green);font-size:28px}
+.map .ans b{font-size:23px;font-weight:650;letter-spacing:-.01em}
+.map .ans span{display:block;color:var(--muted);font-size:17px;margin-top:5px;line-height:1.45}
+.map .num{justify-self:end;font:500 15px/1 var(--mono);color:var(--green-ink)}
+.map-note{margin-top:26px;font-size:16px;color:var(--muted)}
+
+/* ---------- section dividers ---------- */
+.div{display:flex;flex-direction:column;justify-content:center;height:100%;max-width:1150px}
+.div .big{font:500 150px/1 var(--mono);color:var(--mint);letter-spacing:-.04em}
+.div h2{font:700 76px/1.02 var(--sans);letter-spacing:-.04em;margin-top:18px}
+.div p{font-size:23px;line-height:1.55;color:rgba(255,255,255,.75);margin-top:24px;max-width:960px}
+.div .tags{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+
+/* ---------- spec ---------- */
+.cols{display:grid;gap:44px;margin-top:34px}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:repeat(3,1fr)}
+.blk h3{font:600 15px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--green-ink);margin-bottom:12px}
+.blk p,.blk li{font-size:18px;line-height:1.6;color:var(--ink-2)}
+.blk li{position:relative;padding-left:22px;margin-bottom:8px}
+.blk li:before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.blk li b{color:var(--ink)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.stg{border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px;background:#fff;position:relative}
+.stg .i{font:500 14px/1 var(--mono);color:var(--green-ink)}
+.stg h4{margin:12px 0 10px;font-size:22px;letter-spacing:-.01em}
+.stg p{font-size:16px;line-height:1.55;color:var(--muted)}
+.stg:not(:last-child):after{content:"→";position:absolute;right:-14px;top:22px;color:var(--green);font-size:20px;background:var(--paper);line-height:1}
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin-top:12px}
+.dec div{border-top:1px solid var(--line);padding-top:12px;font-size:17px;line-height:1.5;color:var(--muted)}
+.dec div b{display:block;color:var(--ink);font-size:18px;margin-bottom:3px}
+
+/* ---------- builder ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.st{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:#fff}
+.st .n{font:650 50px/1 var(--sans);letter-spacing:-.03em}
+.st .t{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.45}
+.mint .st{background:rgba(255,255,255,.78);border-color:rgba(17,50,39,.12)}
+.arch{margin-top:26px;display:grid;gap:12px;font-size:15px}
+.arch .lane{border-radius:14px;padding:16px 20px;position:relative}
+.arch .lab{font:600 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.arch .user{justify-self:center;border:1.5px solid var(--ink);border-radius:12px;padding:10px 28px;text-align:center;background:#fff}
+.arch .user b{display:block;font-size:17px}
+.arch .user span{color:var(--muted);font-size:14px}
+.arch .ws{background:var(--mint-soft);border:1.5px solid var(--green)}
+.arch .ws .lab{color:var(--green-ink)}
+.arch .ws .g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.arch .ws .g div{background:#fff;border-radius:10px;padding:12px 14px;line-height:1.45;color:var(--muted)}
+.arch .ws .g b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.arch .gr{background:var(--amber-bg);border:1.5px solid #E9B56B}
+.arch .gr .lab{color:var(--amber)}
+.arch .gr p{color:#5c4a2a;line-height:1.5}
+.arch .plat{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.arch .plat div{border:1px solid var(--line);background:#F6F6F6;border-radius:10px;padding:12px;text-align:center;line-height:1.35}
+.arch .plat div.k{background:#fff;border:1.5px solid var(--ink)}
+.arch .plat b{display:block;font-size:16px}
+.arch .plat span{color:var(--muted);font-size:13.5px}
+.arch .down{text-align:center;color:var(--green-ink);font-size:16px;line-height:1;margin:-4px 0}
+.arch .int{border:1.5px solid var(--ink);display:flex;justify-content:space-between;color:var(--muted)}
+.arch .int .lab{margin:0;color:var(--ink)}
+.tbl{width:100%;margin-top:28px;font-size:17px}
+.tbl th{text-align:left;font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 20px 12px 0;border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 20px 13px 0;border-bottom:1px solid var(--line-2);vertical-align:top;line-height:1.5;color:var(--ink-2)}
+.tbl td:first-child{font-weight:650;color:var(--ink);width:320px}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.learn div{background:var(--forest);color:#fff;border-radius:14px;padding:20px 22px;font-size:17px;line-height:1.55}
+.learn div b{color:var(--mint);display:block;font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+
+/* ---------- design mockup ---------- */
+.mock{margin-top:26px;background:#F4F5F7;border-radius:18px;padding:22px 26px}
+.mock .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mock h4{font-size:22px;letter-spacing:-.01em}
+.mock h4 small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:3px}
+.mock .flt{display:flex;gap:8px}
+.mock .flt span{border:1px solid #D9DBE1;background:#fff;border-radius:8px;padding:7px 12px;font-size:13.5px;color:#3a3d45}
+.mock .flt span.on{border-color:#6366F1;color:#4F46E5;background:#EEF0FF}
+.mock .card{background:#fff;border:1px solid #E3E5EA;border-radius:12px;overflow:hidden}
+.mock table{width:100%;font-size:14.5px}
+.mock th{font:600 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#6B7180;text-align:right;padding:12px 16px;background:#F8F9FB;border-bottom:1px solid #E3E5EA}
+.mock th:first-child,.mock td:first-child{text-align:left}
+.mock td{padding:9px 16px;border-bottom:1px solid #EEF0F3;text-align:right;color:#2a2d35}
+.mock tr:last-child td{border-bottom:0}
+.pos{display:inline-block;min-width:32px;text-align:center;padding:3px 8px;border-radius:6px;font-weight:600;font-size:13px}
+.p1{background:#DDF7E6;color:#1E7A3C}.p2{background:#FFF6C7;color:#8A6A00}.p3{background:#FFE1E1;color:#B42323}
+.vis{display:inline-flex;align-items:center;gap:10px}
+.vis i{display:block;width:96px;height:6px;border-radius:3px;background:#E6E7EC;position:relative;overflow:hidden}
+.vis i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#6366F1;border-radius:3px}
+.vis em{font-style:normal;width:22px;text-align:right}
+.op{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.op:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.op.h{background:#FFF1C9;color:#9A5B00}.op.m{background:#EDE9FE;color:#6D28D9}.op.l{background:#EEEFF2;color:#5A5F6B}
+.design-why{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
+.design-why div{font-size:16.5px;line-height:1.55;color:var(--muted)}
+.design-why b{display:block;color:var(--ink);font-size:17.5px;margin-bottom:4px}
+
+/* ---------- upwork ---------- */
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.pj{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:#fff;display:flex;flex-direction:column}
+.pj .who{font:500 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pj h4{font-size:21px;line-height:1.3;letter-spacing:-.01em;margin:10px 0 10px}
+.pj .res{margin-top:auto;padding-top:14px;font-size:24px;font-weight:650;color:var(--green-ink);letter-spacing:-.01em}
+.pj .stack{font:400 13.5px/1.5 var(--mono);color:var(--muted)}
+.also{margin-top:18px;font-size:16.5px;color:var(--muted)}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+.q{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:28px 30px}
+.q .stars{color:var(--mint);letter-spacing:4px;font-size:16px}
+.q p{font-size:24px;line-height:1.45;margin-top:14px;letter-spacing:-.01em}
+.q .by{font:500 13.5px/1.5 var(--mono);letter-spacing:.06em;color:rgba(255,255,255,.6);margin-top:16px;text-transform:uppercase}
+.why{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.why div{font-size:19px;line-height:1.6;color:rgba(255,255,255,.82)}
+.why b{color:#fff}
+
+/* ---------- close ---------- */
+.close{display:grid;grid-template-columns:1fr 520px;gap:72px;align-items:center;height:100%}
+.close h2{font:700 78px/1 var(--sans);letter-spacing:-.045em}
+.close .lede{font-size:23px;color:var(--ink-2);max-width:760px}
+.links{display:grid;gap:12px}
+.links a,.links div{display:block;background:#fff;border:1px solid rgba(17,50,39,.14);border-radius:14px;padding:18px 22px;text-decoration:none;color:var(--ink)}
+.links b{display:block;font-size:19px}
+.links span{font:400 14px/1.5 var(--mono);color:var(--muted)}
+
+/* ---------- controls ---------- */
+.ctrl{position:fixed;right:22px;top:20px;z-index:10;display:flex;gap:6px;align-items:center;background:rgba(17,50,39,.9);color:#fff;border-radius:999px;padding:6px;font:500 13px/1 var(--mono)}
+.ctrl button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.ctrl button:hover{background:rgba(255,255,255,.14)}
+.ctrl .cnt{padding:0 6px;min-width:56px;text-align:center}
+
+/* ---------- narrow screens: slides become a scrolling page ---------- */
+@media (max-width: 900px), (max-height: 500px) and (max-width: 1000px){
+  body{overflow:auto;background:#fff}
+  .deck{position:static}
+  .stage{position:static;width:auto;height:auto;transform:none!important}
+  .slide{position:relative;opacity:1;visibility:visible;padding:44px 22px 70px;min-height:auto}
+  .slide .rise{animation:none!important}
+  .ctrl{display:none}
+  .wiper,.packet{display:none}
+  .slide.forest .div::after{display:none}
+  .run{font-size:12.5px}.run pre{overflow-x:auto}
+  .foot{left:22px;right:22px;bottom:22px;font-size:11px}
+  .foot .checks{display:none}
+  .cover,.close{grid-template-columns:1fr;gap:34px}
+  .cover h1{font-size:42px}.cover .nw1{white-space:normal}.prep{flex-wrap:wrap}.memo{padding:18px 20px}.memo .row{grid-template-columns:60px 1fr}.close h2{font-size:46px}
+  .h2{font-size:34px}.lede,.cover .lede,.close .lede{font-size:18px}
+  .div{padding:30px 0}.div .big{font-size:80px}.div h2{font-size:42px}.div p{font-size:18px}
+  .map .r{grid-template-columns:1fr;gap:8px}.map .arr,.map .num{display:none}
+  .c2,.c3,.stages,.dec,.stats,.learn,.proj,.quotes,.why,.design-why{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stg:after{display:none}
+  .arch .ws .g,.arch .plat{grid-template-columns:1fr}
+  .arch .int{flex-direction:column;gap:6px}
+  .mock{padding:14px;overflow-x:auto}.mock table{min-width:760px}
+  .mock .bar{flex-direction:column;align-items:flex-start;gap:10px}
+  .tbl td:first-child{width:auto}
+  .q p{font-size:19px}
+}
+/* without JavaScript (static previews, some mail clients): every slide, one under another, nothing hidden */
+html:not(.js) body{overflow:auto;background:#fff}
+html:not(.js) .deck{position:static}
+html:not(.js) .stage{position:static;transform:none;width:1600px;height:auto;margin:0 auto}
+html:not(.js) .slide{position:relative;opacity:1;visibility:visible;height:900px}
+html:not(.js) .slide *{animation:none!important}
+html:not(.js) .run .res div,html:not(.js) .run .sum{opacity:1}
+html:not(.js) .ctrl,html:not(.js) .wiper,html:not(.js) .packet{display:none}
+@media (prefers-reduced-motion: reduce){.slide *,.slide,.wiper{animation:none!important}.run .res div,.run .sum{opacity:1}}
+@media print{
+  @page{size:1600px 900px;margin:0}
+  body{overflow:visible;background:#fff}
+  .deck{position:static}.stage{position:static;transform:none!important}
+  .slide{position:relative;opacity:1;visibility:visible;width:1600px;height:900px;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide *,.slide{animation:none!important}
+  .run .res div,.run .sum{opacity:1}
+  .ctrl,.wiper,.packet{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="soda" viewBox="0 0 94 22">
+    <path fill="currentColor" d="M 16.419 1.831 L 14.375 7.197 C 13.463 6.565 11.795 5.618 10.097 5.618 C 9.688 5.618 9.059 5.681 8.65 5.997 C 8.367 6.218 8.272 6.439 8.272 6.754 C 8.272 7.197 8.335 7.607 9.499 7.859 L 11.921 8.396 C 13.777 8.806 14.877 9.564 15.507 10.195 C 16.828 11.489 17.111 13.099 17.111 14.361 C 17.111 16.161 16.639 17.834 15.224 19.317 C 14.029 20.548 11.764 22 7.832 22 C 4.624 22 2.485 21.085 0.692 20.359 L 0 20.075 L 2.296 14.141 L 3.114 14.772 C 3.9 15.372 5.505 16.319 7.36 16.319 C 8.398 16.319 8.838 16.066 8.996 15.94 C 9.342 15.656 9.405 15.308 9.405 14.993 C 9.405 14.803 9.373 14.488 9.153 14.267 C 8.902 14.014 8.493 13.92 7.706 13.762 L 5.85 13.415 C 4.655 13.194 3.366 12.815 2.202 11.616 C 1.133 10.511 0.692 9.248 0.692 7.733 C 0.692 5.776 1.353 4.103 2.736 2.715 C 4.34 1.073 6.7 0 10.034 0 C 11.701 0 13.872 0.284 16.42 1.831 Z M 28.467 0 C 34.176 0 39.435 4.23 39.435 11.015 C 39.436 17.466 34.266 22 28.468 22 C 22.072 22 17.5 17.192 17.5 10.985 C 17.5 4.443 22.49 0 28.467 0 Z M 28.467 14.667 C 30.54 14.667 32.124 13.234 32.124 10.914 C 32.124 8.708 30.684 7.333 28.467 7.333 C 26.222 7.333 24.811 8.823 24.811 10.914 C 24.811 13.292 26.308 14.667 28.467 14.667 Z M 50.374 0.672 C 57.381 0.672 60.671 4.308 60.671 11.031 C 60.671 18.028 57.046 21.389 49.612 21.389 L 41.447 21.389 C 41.172 21.389 41.142 21.419 41.142 21.114 L 41.142 0.978 C 41.142 0.733 41.172 0.672 41.447 0.672 Z M 49.49 15.644 C 51.531 15.644 53.359 14.514 53.359 10.939 C 53.359 7.608 51.714 6.417 49.55 6.417 L 48.088 6.417 L 48.088 15.644 Z M 70.634 0 L 70.634 0 L 70.634 0 Z M 82.888 21.389 L 75.554 21.389 C 74.805 20.187 74.306 19.331 74.056 18.822 L 66.785 18.822 C 66.515 19.393 66.046 20.248 65.38 21.389 L 58.514 21.389 L 70.634 0 Z M 70.752 10.389 C 70.599 10.737 70.437 11.082 70.267 11.422 C 69.722 12.532 68.903 14.056 68.903 14.056 L 72.57 14.056 C 72.57 14.056 71.812 12.507 71.237 11.422 C 71.066 11.082 70.905 10.737 70.752 10.389 Z"/>
+    <path fill="#12E29D" transform="translate(79.5 1)" d="M 11.306 20.167 C 9.787 20.167 8.556 18.935 8.556 17.417 C 8.556 15.898 9.787 14.667 11.306 14.667 C 12.824 14.667 14.056 15.898 14.056 17.417 C 14.056 18.935 12.824 20.167 11.306 20.167 Z M 2.75 5.5 C 1.231 5.5 0 4.269 0 2.75 C 0 1.231 1.231 0 2.75 0 C 4.269 0 5.5 1.231 5.5 2.75 C 5.5 4.269 4.269 5.5 2.75 5.5 Z M 7.028 12.833 C 5.509 12.833 4.278 11.602 4.278 10.083 C 4.278 8.565 5.509 7.333 7.028 7.333 C 8.547 7.333 9.778 8.565 9.778 10.083 C 9.778 11.602 8.547 12.833 7.028 12.833 Z"/>
+  </symbol>
+</svg>
+
+<div class="deck" id="deck"><div class="stage" id="stage"><div class="wiper" id="wiper" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- 1 COVER -->
+<section class="slide mint" aria-label="Cover">
+  <div class="cover">
+    <div>
+      <div class="prep rise">Work samples · prepared for <svg viewBox="0 0 94 22" role="img" aria-label="Soda"><use href="#soda"/></svg></div>
+      <h1 class="rise d1"><span class="nw1">Four pieces of work,</span><br>sent to <em>Soda</em>.</h1>
+      <p class="lede rise d2">A feature spec, a tool I built and published inside my company, a UI design, and my freelance automation work. All of it already exists and all of it is mine.</p>
+    </div>
+    <div class="run rise d3" aria-label="A playful data-quality check over the four samples"><div class="top"><i></i><i></i><i></i><span>soda scan · work_samples.yml</span></div><pre><span class="ln" style="animation-delay:0.90s"><span class="k">checks for</span> patryk_bielecki:</span><span class="ln" style="animation-delay:1.25s">  - row_count = 4</span><span class="ln" style="animation-delay:1.60s">  - missing_count(author) = 0</span><span class="ln" style="animation-delay:1.95s">  - duplicate_count(kind) = 0</span><span class="ln" style="animation-delay:2.30s">  - public_count(sample) &gt;= 1</span><span class="ln" style="animation-delay:2.65s">  - redacted(confidential) = 100%</span></pre><div class="res"><div style="animation-delay:3.20s"><span>row_count = 4</span><b>✓ PASS</b></div><div style="animation-delay:3.65s"><span>missing_count(author) = 0</span><b>✓ PASS</b></div><div style="animation-delay:4.10s"><span>duplicate_count(kind) = 0</span><b>✓ PASS</b></div><div style="animation-delay:4.55s"><span>public_count(sample) = 1</span><b>✓ PASS</b></div><div style="animation-delay:5.00s"><span>redacted(confidential)</span><b>✓ PASS</b></div><div class="sum" style="animation-delay:5.6s">5/5 checks passed · 0 incidents</div></div></div>
+  </div>
+</section>
+
+<!-- 2 REQUEST -> ANSWER -->
+<section class="slide" aria-label="What you asked for">
+  <div class="eyebrow rise">What you asked for</div>
+  <h2 class="h2 rise d1">You asked for a spec, a prototype, a design and something published. Here is one of each.</h2>
+  <div class="map">
+    <div class="r rise d2"><div class="ask">You asked<b>A feature spec</b></div><div class="arr">→</div><div class="ans"><b>Bulk project creation</b><span>The spec behind an epic my team built and shipped for enterprise customers.</span></div><div class="num">01</div></div>
+    <div class="r rise d3"><div class="ask">You asked<b>A prototype</b></div><div class="arr">→</div><div class="ans"><b>AI Dashboard Builder</b><span>Started as my own prototype, published inside the company, ~1,500 widgets built with it.</span></div><div class="num">02</div></div>
+    <div class="r rise d4"><div class="ask">You asked<b>A design</b></div><div class="arr">→</div><div class="ans"><b>Keyword-to-AI Bridge</b><span>A UI concept that turns the gap between two reports into a content backlog.</span></div><div class="num">03</div></div>
+    <div class="r rise d5"><div class="ask">You asked<b>Something published</b></div><div class="arr">→</div><div class="ans"><b>My freelance practice on Upwork</b><span>A public profile: 9 jobs, 100% Job Success, 5.0 from every client. Opens without a login.</span></div><div class="num">04</div></div>
+  </div>
+  <p class="map-note rise d5">01–03 come from my current job, so company names, product names and figures are blacked out or generalised. 04 is public as it is.</p>
+</section>
+
+<!-- 3 DIVIDER 01 -->
+<section class="slide forest" aria-label="01 Feature spec">
+  <div class="div" data-n="01">
+    <div class="big"><span>0</span><span>1</span></div>
+    <h2 class="rise d1">Bulk project creation</h2>
+    <p class="rise d2">I owned project setup for an enterprise AI-visibility analytics product. Enterprise customers had to create dozens to hundreds of projects one by one through a wizard, which slowed onboarding and burned onboarding-team hours. This spec defined the bulk flow and became the epic the team built and shipped.</p>
+    <span class="line"></span><div class="tags rise d3"><span class="pill dark">Feature spec</span><span class="pill dark">Enterprise</span><span class="pill dark">Shipped</span></div>
+  </div>
+</section>
+
+<!-- 4 SPEC: problem, goal, flow -->
+<section class="slide" aria-label="Spec: problem and solution">
+  <div class="eyebrow rise">01 · Feature spec · Bulk Project Creation for <span class="rd l"></span> (Enterprise)</div>
+  <div class="cols c2">
+    <div class="blk rise d1">
+      <h3>Problem</h3>
+      <p>Project creation supported only single-project setup through a 3-step wizard (basic data → LLM models → prompts). Enterprise customers routinely need <span class="rd s"></span> projects per workspace, the largest accounts <span class="rd"></span>. Repeating the wizard is slow and error-prone, delays time-to-value and loads the <span class="rd s"></span> onboarding team, who often do the setup for customers.</p>
+    </div>
+    <div class="blk rise d2">
+      <h3>Goal</h3>
+      <p>Let customers and the onboarding team create many projects in one workflow, cutting setup time and onboarding effort without losing configuration quality.</p>
+      <ul style="margin-top:12px"><li>Fewer onboarding hours on repetitive setup</li><li>Faster time-to-first-insight for enterprise accounts</li><li>More self-service for enterprise admins</li></ul>
+    </div>
+  </div>
+  <div class="blk rise d3" style="margin-top:34px"><h3>Solution · a "Bulk create projects" entry next to the existing wizard</h3></div>
+  <div class="stages" style="margin-top:6px">
+    <div class="stg rise d3"><div class="i">1</div><h4>Entry &amp; method</h4><p>CSV/Excel upload with a template, or a multi-row form. Plan limit and current usage shown up front.</p></div>
+    <div class="stg rise d4"><div class="i">2</div><h4>Data entry</h4><p>Name, domain, location, LLMs per project. "Apply same to all" for shared values. Prompts AI-generated by default.</p></div>
+    <div class="stg rise d4"><div class="i">3</div><h4>Review &amp; validate</h4><p>One preview with inline validation; edit, remove or add rows; plan limit rechecked.</p></div>
+    <div class="stg rise d5"><div class="i">4</div><h4>Process &amp; summary</h4><p>Async creation, in-app notice when done. Failed rows can be fixed and retried without redoing the rest.</p></div>
+  </div>
+</section>
+
+<!-- 5 SPEC: decisions, metrics, risks -->
+<section class="slide" aria-label="Spec: decisions and metrics">
+  <div class="eyebrow rise">01 · Feature spec</div>
+  <h2 class="h2 rise d1">Key decisions, what is out, and how we'd know it worked</h2>
+  <div class="cols c3" style="margin-top:30px">
+    <div class="blk rise d2">
+      <h3>Key decisions</h3>
+      <ul>
+        <li><b>Hybrid input:</b> file upload and multi-row form</li>
+        <li><b>Validation:</b> reuse single-project rules, no new ones</li>
+        <li><b>Plan limits:</b> visible in UI, enforced atomically on commit</li>
+        <li><b>Partial failures:</b> batch continues; retry failed rows only</li>
+        <li><b>Permissions:</b> parity with single creation, no new roles in v1</li>
+      </ul>
+    </div>
+    <div class="blk rise d3">
+      <h3>Success metrics</h3>
+      <ul>
+        <li><b>Adoption:</b> % of enterprise workspaces using bulk within <span class="rd s"></span> days; target <span class="rd"></span> of new projects via bulk</li>
+        <li><b>Value:</b> <span class="rd"></span> less time to first project for <span class="rd s"></span>+ project workspaces; fewer onboarding hours per account</li>
+        <li><b>Quality:</b> <span class="rd"></span> of bulk-created projects still active after <span class="rd s"></span> days</li>
+      </ul>
+      <h3 style="margin-top:22px">Non-goals (v1)</h3>
+      <ul><li>Bulk edit or delete</li><li>Advanced settings in bulk</li></ul>
+    </div>
+    <div class="blk rise d4">
+      <h3>Open questions</h3>
+      <ul>
+        <li>Prompt generation pre- or post-commit <i style="color:var(--muted)">(rec.: post)</i></li>
+        <li>File size and row limits <i style="color:var(--muted)">(engineering)</i></li>
+        <li>Email notification in v1 <i style="color:var(--muted)">(rec.: in-app only)</i></li>
+      </ul>
+      <h3 style="margin-top:22px">Risks</h3>
+      <ul>
+        <li>AI prompt quality at scale</li>
+        <li>CSV edge cases: encodings, delimiters</li>
+        <li>Plan-limit race conditions</li>
+        <li>Partial-failure communication</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6 DIVIDER 02 -->
+<section class="slide forest" aria-label="02 AI Dashboard Builder">
+  <div class="div" data-n="02">
+    <div class="big"><span>0</span><span>2</span></div>
+    <h2 class="rise d1">AI Dashboard Builder</h2>
+    <p class="rise d2">An agent workspace I came up with, started and still own. Product people describe what they need, "a chart of X by Y" or "analyse these sources every week", and get a validated, versioned dashboard widget or a deployed AI pipeline. Nobody writes configuration by hand.</p>
+    <span class="line"></span><div class="tags rise d3"><span class="pill dark">Prototype → published internally</span><span class="pill dark">AI agents</span><span class="pill dark">Developer experience</span></div>
+  </div>
+</section>
+
+<!-- 7 BUILDER: problem + numbers -->
+<section class="slide mint" aria-label="Builder: problem and numbers">
+  <div class="eyebrow rise">02 · Prototype, published internally</div>
+  <h2 class="h2 rise d1">Only a few engineers could build a dashboard widget. Now product people do it by describing it.</h2>
+  <div class="stats">
+    <div class="st rise d2"><div class="n" data-count="1500" data-pre="~">~1,500</div><div class="t">dashboard widgets built with it</div></div>
+    <div class="st rise d3"><div class="n" data-count="16">16</div><div class="t">task-specific agent skills</div></div>
+    <div class="st rise d4"><div class="n" data-count="5">5</div><div class="t">contributors, 70+ commits, over half from colleagues</div></div>
+    <div class="st rise d5"><div class="n" data-count="7" data-suf=" mo">7 mo</div><div class="t">in use and evolving (Apr–Oct 2026)</div></div>
+  </div>
+  <div class="cols c2" style="margin-top:36px">
+    <div class="blk rise d3"><h3>The problem</h3><p>Every widget is a long JSON config backed by a SQL template over the warehouse or an internal data API, with AI pipelines behind some of them. Building one meant knowing schemas, template quirks, APIs and the orchestration engine, so every new chart queued behind a few engineers and product people could not prototype with real data.</p></div>
+    <div class="blk rise d4"><h3>What I built</h3><p>A repository you open with Claude Code. It holds instructions, task skills, reference context and small scripts that teach the agent how our platform works and what it may do. The agent asks questions, shows a mockup for anything non-trivial, generates the config, validates it and pushes it through the platform's own APIs after you confirm.</p></div>
+  </div>
+</section>
+
+<!-- 8 BUILDER: architecture -->
+<section class="slide" aria-label="Builder: architecture">
+  <div class="eyebrow rise">02 · Architecture</div>
+  <div class="arch"><span class="packet" aria-hidden="true"></span>
+    <div class="user rise d1"><b>Product manager / analyst</b><span>plain-English request</span></div>
+    <div class="down">↓</div>
+    <div class="lane ws rise d2"><div class="lab">AI agent workspace (Claude Code)</div>
+      <div class="g">
+        <div><b>Router instructions</b>Detects the mode (ideate, build, debug, pipeline) and loads only the context it needs</div>
+        <div><b>16 task skills</b>Table · chart · KPI · filter · page · query debug · pipeline build and debug · error trace · audit</div>
+        <div><b>Context library</b>Widget schemas, API references, a condensed catalog for ideation, documented gotchas</div>
+      </div>
+    </div>
+    <div class="down">↓</div>
+    <div class="lane gr rise d3"><div class="lab">Guardrails on every write</div><p><span class="chip" style="animation-delay:1.00s">Mockup first</span><span class="chip" style="animation-delay:1.12s">Environment named in every reply</span><span class="chip" style="animation-delay:1.24s">Explicit confirmation</span><span class="chip" style="animation-delay:1.36s">Lint before deploy</span><span class="chip" style="animation-delay:1.48s">Test path first</span><span class="chip" style="animation-delay:1.60s">Pages saved as drafts only</span><span class="chip" style="animation-delay:1.72s">Provenance watermark, owner and version note</span></p></div>
+    <div class="down">↓</div>
+    <div class="lane int rise d4"><div class="lab">Integration</div><span>Local scripts: validate, deploy, audit, error trace</span><span>MCP server for the dashboard platform</span></div>
+    <div class="plat rise d5">
+      <div><b>Product data APIs</b><span>feed widgets</span></div>
+      <div class="k"><b>Dashboard</b><span>widgets · pages</span></div>
+      <div><b>Data warehouse</b><span>SQL templates</span></div>
+      <div class="k"><b>Workflow</b><span>AI pipelines, write results</span></div>
+      <div><b>LLM service</b><span>AI analysis</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 BUILDER: decisions + learned -->
+<section class="slide" aria-label="Builder: product decisions">
+  <div class="eyebrow rise">02 · Key product decisions</div>
+  <table class="tbl rise d1">
+    <thead><tr><th>Decision</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Knowledge kept in plain files</td><td>No server to run. Anyone can clone it and start; when the platform changes, a colleague edits a paragraph in a merge request.</td></tr>
+      <tr><td>Load context by mode</td><td>Brainstorming uses a condensed catalog; building loads only the one schema involved. Less context, fewer mixed-up instructions.</td></tr>
+      <tr><td>Mockup before building</td><td>For multi-widget work the agent shows a mockup with its assumptions listed, so wrong ones get caught before production.</td></tr>
+      <tr><td>Safe by default on production</td><td>Environment stated in every reply, nothing written without confirmation, test path first, dashboards saved as drafts only.</td></tr>
+      <tr><td>Provenance on every write</td><td>Watermark, owner and version note on everything it touches, so changes are reviewable and adoption is measurable.</td></tr>
+    </tbody>
+  </table>
+  <div class="learn">
+    <div class="rise d2"><b>Learned</b>Generating JSON was the easy part. People trusted the tool once it said what it would change, where, and asked first.</div>
+    <div class="rise d3"><b>Learned</b>The most useful content is the "looks right but breaks" notes collected from real failures.</div>
+    <div class="rise d4"><b>Learned</b>Skills are plain text, so people who don't code improve them too. Most commits now come from colleagues.</div>
+  </div>
+</section>
+
+<!-- 10 DIVIDER 03 -->
+<section class="slide forest" aria-label="03 Keyword-to-AI Bridge">
+  <div class="div" data-n="03">
+    <div class="big"><span>0</span><span>3</span></div>
+    <h2 class="rise d1">Keyword-to-AI Bridge</h2>
+    <p class="rise d2">A UI concept for an SEO and AI-visibility analytics product. Two data sets lived in separate reports: keywords where a site already ranks well in search, and how visible the same site is in AI answers on those topics. The gap between them becomes a prioritised content backlog, with an "Opportunity" label that says where to act first.</p>
+    <span class="line"></span><div class="tags rise d3"><span class="pill dark">Design</span><span class="pill dark">Static mockup</span><span class="pill dark">Fictional data</span></div>
+  </div>
+</section>
+
+<!-- 11 DESIGN mockup -->
+<section class="slide" aria-label="Design mockup">
+  <div class="eyebrow rise">03 · Design</div>
+  <div class="mock rise d1">
+    <div class="bar">
+      <h4>Keyword Opportunities <span class="pill" style="font-size:11px;padding:4px 8px;vertical-align:3px">247 keywords</span><small>acmecrm.com · United States · Jun 2026 · rank well in SEO, low AI visibility</small></h4>
+      <div class="flt"><span class="on">High opportunity</span><span>SEO top 10</span><span>AI &lt; 30</span><span>+ Filter</span></div>
+    </div>
+    <div class="card"><table>
+      <thead><tr><th>Keyword</th><th>Volume ↓</th><th>SEO pos.</th><th>SEO traffic</th><th>AI visibility</th><th>AI mentions</th><th>Opportunity</th></tr></thead>
+      <tbody>
+        <tr style="animation-delay:0.69s"><td>crm software for enterprise</td><td>74,000</td><td><span class="pos p1">2</span></td><td>18,400</td><td><span class="vis"><i style="--w:8%"></i><em>8</em></span></td><td>312</td><td><span class="op h">High</span></td></tr>
+        <tr style="animation-delay:0.78s"><td>acmecrm alternatives</td><td>49,500</td><td><span class="pos p1">1</span></td><td>14,200</td><td><span class="vis"><i style="--w:14%"></i><em>14</em></span></td><td>891</td><td><span class="op h">High</span></td></tr>
+        <tr style="animation-delay:0.87s"><td>best sales automation tools</td><td>33,100</td><td><span class="pos p2">4</span></td><td>6,800</td><td><span class="vis"><i style="--w:22%"></i><em>22</em></span></td><td>544</td><td><span class="op h">High</span></td></tr>
+        <tr style="animation-delay:0.96s"><td>customer data platform</td><td>27,000</td><td><span class="pos p2">6</span></td><td>4,100</td><td><span class="vis"><i style="--w:31%"></i><em>31</em></span></td><td>1,204</td><td><span class="op m">Medium</span></td></tr>
+        <tr style="animation-delay:1.05s"><td>marketing automation platform</td><td>22,200</td><td><span class="pos p1">3</span></td><td>5,600</td><td><span class="vis"><i style="--w:19%"></i><em>19</em></span></td><td>728</td><td><span class="op h">High</span></td></tr>
+        <tr style="animation-delay:1.14s"><td>sales pipeline management</td><td>18,100</td><td><span class="pos p2">7</span></td><td>2,300</td><td><span class="vis"><i style="--w:41%"></i><em>41</em></span></td><td>2,100</td><td><span class="op m">Medium</span></td></tr>
+        <tr style="animation-delay:1.23s"><td>lead scoring software</td><td>14,800</td><td><span class="pos p2">5</span></td><td>3,100</td><td><span class="vis"><i style="--w:11%"></i><em>11</em></span></td><td>219</td><td><span class="op h">High</span></td></tr>
+        <tr style="animation-delay:1.32s"><td>revenue intelligence platform</td><td>5,400</td><td><span class="pos p3">14</span></td><td>430</td><td><span class="vis"><i style="--w:55%"></i><em>55</em></span></td><td>3,412</td><td><span class="op l">Low</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="design-why">
+    <div class="rise d2"><b>Join, don't add a report</b>The user already had both numbers in two places. The value is in putting them in one row.</div>
+    <div class="rise d3"><b>One label to act on</b>"Opportunity" folds volume, position and AI visibility into the answer to "where do I start?".</div>
+    <div class="rise d4"><b>Filters as presets</b>The three most common cuts are one click away; everything else sits behind "Filter".</div>
+  </div>
+</section>
+
+<!-- 12 DIVIDER 04 -->
+<section class="slide forest" aria-label="04 Upwork">
+  <div class="div" data-n="04">
+    <div class="big"><span>0</span><span>4</span></div>
+    <h2 class="rise d1">Freelance automation on Upwork</h2>
+    <p class="rise d2">Alongside my product job, small businesses hire me to find a repetitive process, build an automation with AI in it, and hand it over working. This one is public: the profile opens without a login.</p>
+    <span class="line"></span><div class="tags rise d3"><span class="pill dark">Published</span><span class="pill dark">AI automation</span><span class="pill dark">Make.com · n8n · LLMs</span></div>
+  </div>
+</section>
+
+<!-- 13 UPWORK: numbers + projects -->
+<section class="slide mint" aria-label="Upwork: projects">
+  <div class="eyebrow rise">04 · Published · Upwork</div>
+  <h2 class="h2 rise d1">I take a manual process, find the cheapest setup that removes it, and hand it over working.</h2>
+  <div class="stats">
+    <div class="st rise d2"><div class="n" data-count="9">9</div><div class="t">completed jobs</div></div>
+    <div class="st rise d3"><div class="n" data-count="100" data-suf="%">100%</div><div class="t">Job Success Score</div></div>
+    <div class="st rise d4"><div class="n" data-count="5" data-dec="1">5.0</div><div class="t">average rating from 9 reviews</div></div>
+    <div class="st rise d5"><div class="n" data-count="33" data-suf=" h">33 h</div><div class="t">on hourly contracts</div></div>
+  </div>
+  <div class="proj">
+    <div class="pj rise d3"><div class="who">EdTech company</div><h4>Automating how learning programmes are built</h4><div class="stack">Make.com · Airtable · OpenAI · CSV transformations</div><div class="res">~60 h saved per quarter</div></div>
+    <div class="pj rise d4"><div class="who">Beauty e-commerce</div><h4>WordPress blog posts turned into Instagram and Facebook materials</h4><div class="stack">Make.com · Sheets · OpenAI · Gemini · Canva</div><div class="res">~10 h saved per week</div></div>
+    <div class="pj rise d5"><div class="who">Recruitment company</div><h4>CV-to-job-offer scoring, cheaper and more tailored than an off-the-shelf ATS</h4><div class="stack">Make.com · OpenAI Assistants · Airtable · scraping</div><div class="res">Hours saved every day</div></div>
+  </div>
+  <p class="also rise d5">Also on the profile: AI nutrition plans for a canine supplements brand, an AI CV recommendation flow, and a cold-outreach workflow.</p>
+</section>
+
+<!-- 14 UPWORK: feedback -->
+<section class="slide forest" aria-label="Upwork: client feedback">
+  <div class="eyebrow rise">04 · What clients said</div>
+  <div class="quotes">
+    <div class="q rise d1"><div class="stars"><span style="animation-delay:0.70s">★</span><span style="animation-delay:0.80s">★</span><span style="animation-delay:0.90s">★</span><span style="animation-delay:1.00s">★</span><span style="animation-delay:1.10s">★</span></div><p>"Wonderful collaboration, very pleasant contact, actively contributes ideas, implementation as discussed."</p><div class="by">Building a workflow with Make.com · July 2025</div></div>
+    <div class="q rise d2"><div class="stars"><span style="animation-delay:0.70s">★</span><span style="animation-delay:0.80s">★</span><span style="animation-delay:0.90s">★</span><span style="animation-delay:1.00s">★</span><span style="animation-delay:1.10s">★</span></div><p>"Patryk did a great job on my automation and was very communicative. Highly recommend!"</p><div class="by">Lars V. · Cold-outreach automation · July 2025</div></div>
+  </div>
+  <div class="why">
+    <div class="rise d3"><b>Why it's in here.</b> It is product work on a small scale. I talk to the person who has the problem, decide what is worth automating and what isn't, build it, and check that it saved the time it was meant to save.</div>
+    <div class="rise d4"><b>Why it matters for a data tool.</b> Every one of these jobs breaks on bad input sooner or later: a malformed CSV, a missing field, a model that answers in the wrong format. Most of the work is catching that before the client does.</div>
+  </div>
+</section>
+
+<!-- 15 CLOSE -->
+<section class="slide mint" aria-label="Next step">
+  <div class="close">
+    <div>
+      <div class="prep rise">Patryk Bielecki → <svg viewBox="0 0 94 22" role="img" aria-label="Soda"><use href="#soda"/></svg></div>
+      <h2 class="rise d1" style="margin-top:30px">Happy to walk you through any of them.</h2>
+      <p class="lede rise d2" style="margin-top:24px">In the interview I can open the spec, run the dashboard builder on a real request, or take apart one of the automations step by step. Just tell me which one is most useful for you.</p>
+    </div>
+    <div class="links rise d3">
+      <a href="https://www.upwork.com/freelancers/~01ba49a0e7d38e6195" target="_blank" rel="noopener"><b>Upwork profile</b><span>upwork.com/freelancers/~01ba49a0e7d38e6195</span></a>
+      <a href="work-samples-patryk-bielecki.pdf" target="_blank" rel="noopener"><b>01–03 in full (PDF)</b><span>work-samples-patryk-bielecki.pdf</span></a>
+      <div><b>Reply</b><span>to this email thread, I'll answer the same day</span></div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<nav class="ctrl" id="ctrl" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span class="cnt" id="cnt">1 / 1</span>
+  <button id="next" aria-label="Next slide">→</button>
+</nav>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(stage.querySelectorAll('.slide'));
+  var N=slides.length, cur=0;
+  var mq=window.matchMedia('(max-width: 900px), (max-height: 500px) and (max-width: 1000px)');
+  var logo='<svg viewBox="0 0 94 22" aria-hidden="true"><use href="#soda"/></svg>';
+
+  slides.forEach(function(s,i){
+    var f=document.createElement('div'); f.className='foot';
+    var dots=''; for(var k=0;k<N;k++) dots+='<i class="'+(k<i?'ok':(k===i?'now':''))+'"></i>';
+    f.innerHTML='<span class="route"><b>Patryk Bielecki</b> → '+logo+'</span><span class="checks" aria-hidden="true">'+dots+'</span><span class="n">'+String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0')+'</span>';
+    s.appendChild(f);
+  });
+
+  function fit(){
+    if(mq.matches){stage.style.transform='';return;}
+    var k=Math.min(window.innerWidth/1600,window.innerHeight/900);
+    stage.style.transform='translate(-50%,-50%) scale('+k+')';
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wiper=document.getElementById('wiper'), leaveT=null, first=true;
+  function count(root){
+    root.querySelectorAll('[data-count]').forEach(function(el){
+      var to=+el.dataset.count, dec=+(el.dataset.dec||0), pre=el.dataset.pre||'', suf=el.dataset.suf||'';
+      function fmt(v){ return pre+(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US'))+suf; }
+      if(reduce||mq.matches){ el.textContent=fmt(to); return; }
+      var dur=1400, delay=600, t0=Date.now();
+      clearInterval(el._iv); el.textContent=fmt(0);
+      el._iv=setInterval(function(){
+        var k=Math.min(1,Math.max(0,(Date.now()-t0-delay)/dur)), e=1-Math.pow(1-k,4);
+        el.textContent=fmt(to*e); if(k>=1) clearInterval(el._iv);
+      },33);
+    });
+  }
+  function go(i){
+    i=Math.max(0,Math.min(N-1,i));
+    if(i===cur&&!first) return;
+    var old=slides[cur], nw=slides[i], fwd=i>cur;
+    slides.forEach(function(s){ if(s!==old&&s!==nw) s.classList.remove('active','leaving','in-f','in-b','out-f','out-b'); });
+    nw.classList.remove('leaving','out-f','out-b','in-f','in-b');
+    if(!first&&!reduce&&!mq.matches){
+      old.classList.remove('active','in-f','in-b'); old.classList.add('leaving',fwd?'out-f':'out-b');
+      void nw.offsetWidth; nw.classList.add(fwd?'in-f':'in-b');
+      wiper.className='wiper'; void wiper.offsetWidth; wiper.className='wiper '+(fwd?'f':'b');
+      clearTimeout(leaveT); leaveT=setTimeout(function(){ old.classList.remove('leaving','out-f','out-b'); },820);
+    } else if(old!==nw) old.classList.remove('active');
+    void nw.offsetWidth; nw.classList.add('active');
+    cur=i; first=false; count(nw);
+    document.getElementById('cnt').textContent=(cur+1)+' / '+N;
+    if(history.replaceState) history.replaceState(null,'','#'+(cur+1));
+  }
+  var start=parseInt((location.hash||'').slice(1),10); go(isNaN(start)?0:start-1);
+  fit(); window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  document.getElementById('prev').onclick=function(){go(cur-1)};
+  document.getElementById('next').onclick=function(){go(cur+1)};
+  document.addEventListener('keydown',function(e){
+    if(mq.matches) return;
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();go(cur+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();go(cur-1);}
+    else if(e.key==='Home') go(0); else if(e.key==='End') go(N-1);
+  });
+  stage.addEventListener('click',function(e){
+    if(mq.matches||e.target.closest('a,button')) return;
+    var r=stage.getBoundingClientRect(); go(e.clientX<r.left+r.width*0.3?cur-1:cur+1);
+  });
+  var tx=null;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){ if(tx===null||mq.matches) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) go(cur+(dx<0?1:-1)); tx=null; });
+})();
+</script>
+<script>
+/* Licznik otwarć decku. Wkleja go wrzuc_do_repo.py na końcu każdego decku. Bez cookies,
+   bez IP, bez zewnętrznych bibliotek. Liczy tylko na fluinty.pl, więc podglądy lokalne nic
+   nie wysyłają.
+   Dane idą na /dla/_z w NASZEJ domenie, a Netlify przekazuje je do Apps Scriptu (reguła
+   w _redirects, pilnuje jej wrzuc_do_repo.py). Wprost do script.google.com przez sendBeacon
+   blokowała je EasyPrivacy (reguła *$ping,third-party), domyślna w uBlock Origin, AdGuard i Brave.
+   ?my=1 w adresie wyłącza liczenie na tym urządzeniu na stałe (?my=0 włącza z powrotem). */
+(function(){
+  var ADRES='/dla/_z';
+  if(!/(^|\.)fluinty\.pl$/.test(location.hostname) || !window.fetch) return;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  var my=/[?&]my=([01])/.exec(location.search);
+  if(my) ls('fl_nie_licz',my[1]);
+  if(ls('fl_nie_licz')==='1') return;
+
+  var deck=((location.pathname.match(/\/dla\/([^\/]+)/)||[])[1]||'').toLowerCase();
+  if(!deck) return;
+  var v=''; for(var i=0;i<16;i++) v+='abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random()*36)];
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var mq=window.matchMedia('(max-width: 900px), (max-height: 500px) and (max-width: 1000px)');
+  var ref=''; try{ref=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+  if(ref===location.hostname) ref='';
+  var st={v:v,d:deck,n:0,dev:mq.matches?'telefon':'komputer',max:1,of:slides.length,t:0,demo:false,cal:false,ref:ref};
+  var liczone=false, widoczne=0, naDemo=0, wyslane='';
+
+  function slajd(){
+    if(!mq.matches){ var a=document.querySelector('.slide.active'); return a?slides.indexOf(a)+1:1; }
+    var n=1; slides.forEach(function(s,i){ if(s.getBoundingClientRect().top<innerHeight*.6) n=i+1; }); return n;
+  }
+  function wyslij(){
+    if(!liczone) return;
+    var j=JSON.stringify(st); if(j===wyslane) return; wyslane=j;
+    try{fetch(ADRES,{method:'POST',body:j,keepalive:true,redirect:'manual',headers:{'Content-Type':'text/plain'}}).catch(function(){});}
+    catch(e){try{navigator.sendBeacon(ADRES,j);}catch(e2){}}
+  }
+  // Skanery linków w poczcie otwierają stronę, zanim zrobi to człowiek. Liczymy dopiero
+  // po 5 s na wierzchu albo po pierwszym ruchu człowieka.
+  function start(){
+    if(liczone) return; liczone=true;
+    st.dev=mq.matches?'telefon':'komputer';
+    var n=(Number(ls('fl_w_'+deck))||0)+1; ls('fl_w_'+deck,String(n)); st.n=n;
+    wyslij();
+  }
+  ['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,start,{passive:true,once:true});});
+
+  setInterval(function(){
+    if(document.visibilityState!=='visible') return;
+    widoczne++; st.t=widoczne;
+    if(widoczne>=5) start();
+    var s=slajd(); if(s>st.max) st.max=s;
+    var cur=slides[s-1];
+    if(cur && cur.dataset.kind==='demo'){ if(++naDemo>=8) st.demo=true; }
+    if(widoczne%15===0) wyslij();
+  },1000);
+
+  var zmiana=null;
+  function poZmianie(){ clearTimeout(zmiana); zmiana=setTimeout(function(){ var s=slajd(); if(s>st.max){st.max=s;wyslij();} },700); }
+  addEventListener('scroll',poZmianie,{passive:true});
+  addEventListener('keyup',poZmianie); addEventListener('click',poZmianie); addEventListener('pointerup',poZmianie);
+
+  document.querySelectorAll('a[href*="calendly.com"]').forEach(function(a){
+    a.addEventListener('click',function(){ start(); st.cal=true; wyslane=''; wyslij(); });
+  });
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') wyslij(); });
+  addEventListener('pagehide',wyslij);
+})();
+</script>
+</body>
+</html>
