@@ -1,0 +1,307 @@
+  <style>
+    /* CTA na dole: rury z kulkami, oddychajaca luna od dolu, siatka (jak w pozostalych wpisach) */
+    [data-cta-deco] { background-image: radial-gradient(760px 420px at 50% 115%, rgba(0,196,180,.2), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 90px); }
+    [data-cta-deco] .bg-deco { opacity: .8; }
+    [data-cta-deco] .cta-contacts { gap: 24px; justify-content: center; font-family: var(--mono); }
+    [data-cta-deco] .cta-dot { width: 4px; height: 4px; border-radius: 50%; background: #4E7099; display: inline-block; }
+    @media (max-width: 640px) {
+      [data-cta-deco] { background-image: radial-gradient(360px 240px at 50% 115%, rgba(0,196,180,.2), transparent 70%); }
+      [data-cta-deco] .bg-deco, [data-cta-deco] .cta-dot { display: none; }
+      [data-cta-deco] .cta-contacts { flex-direction: column; gap: 4px; }
+      [data-cta-deco] .cta-contacts a, [data-post] .link-more, [data-post] nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      [data-post] nav a { min-width: 40px; }
+    }
+    @keyframes pbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    [data-post] .wrap > .stack > * { animation: pbRise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+    [data-post] .wrap > .stack > :nth-child(2) { animation-delay: .18s; }
+    [data-post] .wrap > .stack > :nth-child(3) { animation-delay: .31s; }
+    [data-post] .wrap > .stack > :nth-child(4) { animation-delay: .44s; }
+    @media (prefers-reduced-motion: reduce) { [data-post] .wrap > .stack > * { animation: none !important; } }
+    [data-post] .wrap > .stack > p.row { flex-wrap: nowrap; }
+
+    /* tresc artykulu */
+    [data-post] .art h2 { font-size: clamp(23px, 2.4vw, 30px); margin-top: 22px; scroll-margin-top: 96px; }
+    [data-post] .art h2:first-child { margin-top: 0; }
+    [data-post] .art h3 { font-size: clamp(19px, 1.9vw, 22px); margin-top: 8px; scroll-margin-top: 96px; }
+    [data-post] .art a:not(.link-more) { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+    [data-post] .art-list { display: flex; flex-direction: column; gap: 10px; }
+    [data-post] .art-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+    [data-post] .art-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--teal); }
+    [data-post] .art-list b { color: var(--text); }
+    [data-post] .art-calc { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--text); }
+    /* spis tresci: na komputerze z prawej i przyklejony, na telefonie nad tekstem */
+    [data-post] .art-toc ol { display: flex; flex-direction: column; gap: 10px; counter-reset: toc; }
+    [data-post] .art-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    [data-post] .art-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; }
+    [data-post] .art-toc a { color: var(--text-2); }
+    [data-post] .art-toc a:hover { color: var(--teal-text); }
+    /* overflow: hidden z .sec wylacza sticky, clip przycina tak samo, a sticky dziala */
+    section.sec[data-post] { overflow: clip; }
+    @media (min-width: 900px) {
+      [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
+    }
+    /* ramka "Naszym zdaniem" */
+    [data-post] .art-take { background: var(--gray); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
+
+    /* kto co robi: trzy kafelki pod definicja, na telefonie jeden pod drugim */
+    [data-post] .art-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    [data-post] .art-roles > div { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+    [data-post] .art-roles .body-2 { font-size: 15.5px; line-height: 1.5; }
+    @media (max-width: 640px) { [data-post] .art-roles { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Automatyzacja AI w firmie. Co to jest, przykłady i ile kosztuje",
+    "description": "Automatyzację AI pokazujemy na przykładzie czterech wdrożeń w polskich firmach. Audyt kosztuje 2 500 zł netto, a wdrożenie od 5 000 zł netto.",
+    "inLanguage": "pl-PL",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "mainEntityOfPage": "https://fluinty.pl/blog/automatyzacja-ai/",
+    "author": { "@type": "Person", "name": "Adam Nelip", "url": "https://fluinty.pl/zespol/adam-nelip/" },
+    "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Czy automatyzacja AI zastąpi naszych pracowników?", "acceptedAnswer": {"@type": "Answer", "text": "Ten sam zespół obsłuży więcej spraw, bo przepisywanie i szukanie danych przejmuje automat. Ważne rozmowy z klientami i decyzje dalej należą do ludzi."}},
+      {"@type": "Question", "name": "Czy nasze dane trafią do AI?", "acceptedAnswer": {"@type": "Answer", "text": "Tak, ale tylko to, co trzeba odczytać, na przykład treść jednego maila albo jeden załącznik. O tym, dokąd trafiają te dane i jak je chronimy, piszemy we wpisie Czy AI jest bezpieczne dla danych firmy."}},
+      {"@type": "Question", "name": "Czy musimy zmieniać nasze programy?", "acceptedAnswer": {"@type": "Answer", "text": "Zwykle nie. Automat łączy się z tym, czego używacie: z pocztą albo z ERP. Jeśli programu nie da się z niczym połączyć, robot wpisuje dane w tych samych oknach co pracownik."}},
+      {"@type": "Question", "name": "W czym budujecie automatyzacje AI?", "acceptedAnswer": {"@type": "Answer", "text": "Najczęściej w n8n, na naszym serwerze albo na Waszym, jeśli wolicie. Do czytania dokumentów używamy modeli AI przez API, a tam, gdzie dane mają stały układ, wystarczą zwykłe reguły."}}
+    ]
+  }
+  </script>
+
+  <section class="sec sec-white" aria-labelledby="post-h" data-animated data-post>
+    <svg style="position: absolute; top: 0; right: 0; width: min(460px, 42%); height: auto; pointer-events: none;" viewBox="0 0 460 240"
+      fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 480,42 H 250 Q 222,42 222,70 V 130" stroke="#E2EAF2" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 480,88 H 330 Q 302,88 302,116 V 250" stroke="#EAF1F7" stroke-width="3" stroke-linejoin="round"></path>
+      <circle cx="222" cy="70" r="3.5" fill="#00C4B4" opacity="0.4"></circle>
+      <rect x="218" y="126" width="8" height="8" rx="2" fill="#00C4B4" opacity="0.45"></rect>
+      <circle r="2.8" fill="#00C4B4" opacity="0" style="filter: drop-shadow(0 0 4px rgba(0,196,180,0.5));"><set attributeName="opacity" to="0.55" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M 480,42 H 250 Q 222,42 222,70 V 130"></animateMotion></circle>
+    </svg>
+
+    <div class="wrap" style="position: relative;">
+      <div class="stack" style="max-width: 880px;">
+        <nav aria-label="Okruszki">
+          <ol class="row label" style="gap: 8px;">
+            <li><a href="{{ROOT}}blog/">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li style="color: var(--teal-text);">Poradnik</li>
+          </ol>
+        </nav>
+
+        <h1 id="post-h">Automatyzacja AI w firmie. Co to jest, przykłady i ile kosztuje</h1>
+
+        <p class="row small" style="gap: 12px;">
+          <img src="{{ROOT}}assets/zespol/adam-nelip.jpg" alt="" width="38" height="38"
+            style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--line);">
+          <span style="font-family: var(--mono);"><a href="{{ROOT}}zespol/adam-nelip/" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Adam Nelip</a> &middot; 6 min &middot; <time datetime="2026-12-11">11.12.2026</time></span>
+        </p>
+
+        <p class="lead" style="max-width: 800px;">Automatyzacja AI przydaje się tam, gdzie zwykły automat się gubi: przy mailach, które każdy klient pisze po swojemu, przy PDF-ach w różnych układach i przy zdjęciach. Pokazujemy, co w takiej automatyzacji robi AI, co zwykły program, a co człowiek, na przykładzie czterech wdrożeń w polskich firmach. Audyt kosztuje 2&nbsp;500&nbsp;zł netto, a wdrożenie od 5&nbsp;000&nbsp;zł netto.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
+        <aside class="card sr art-aside art-toc" aria-label="Spis treści"
+          style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
+          <p class="eyebrow">W tym tekście</p>
+          <ol>
+            <li><a href="#co-to">Co to jest automatyzacja AI</a></li>
+            <li><a href="#agent">Czym jest agent AI</a></li>
+            <li><a href="#przyklady">Cztery przykłady</a></li>
+            <li><a href="#bez-ai">Gdzie AI nie jest potrzebne</a></li>
+            <li><a href="#koszt">Ile kosztuje</a></li>
+            <li><a href="#start">Od czego zacząć</a></li>
+            <li><a href="#pytania">Częste pytania</a></li>
+          </ol>
+          <p style="border-top: 1px solid var(--line); padding-top: 16px;">
+            <a class="link-more" href="{{ROOT}}#kalkulator">Policzcie koszt ręcznej pracy
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"></path></svg>
+            </a>
+          </p>
+        </aside>
+
+        <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
+
+          <h2 id="co-to">Co to jest automatyzacja AI</h2>
+          <p class="body-2">Automatyzacja AI polega na tym, że model sztucznej inteligencji czyta maile i dokumenty, do których nie da się napisać reguł, i wyciąga z nich dane. Dalej pracuje zwykły program,
+            a ostatnie słowo należy do człowieka.</p>
+          <p class="body-2">Zwykły automat działa według reguł, na przykład: jeśli w kolumnie jest data przeglądu, wyślij
+            przypomnienie miesiąc wcześniej. Sprawdza się świetnie, dopóki dane przychodzą zawsze w tej samej postaci.
+            Kłopot w tym, że w firmie mało co tak przychodzi. Każdy klient wysyła zamówienie po swojemu: raz w treści
+            maila, raz w PDF-ie, raz jako zdjęcie kartki. Reklamacje przychodzą po niemiecku i po angielsku, a klienci często dołączają zdjęcie uszkodzenia. Właśnie tu przydaje się AI.</p>
+          <p class="body-2">Model czasem źle odczyta dokument, dlatego zanim cokolwiek trafi do systemu, program sprawdza, czy są wszystkie pola. W Eticodzie sprawdza też klientów i indeksy. Dokument, który nie przejdzie tej kontroli, trafia do człowieka. W dobrze ułożonym procesie każdy robi swoje:</p>
+          <div class="art-roles">
+            <div><p class="eyebrow">Zwykły program</p><p class="body-2">liczy daty i wpisuje dane do systemu</p></div>
+            <div><p class="eyebrow">AI</p><p class="body-2">czyta maile, PDF-y, skany i zdjęcia</p></div>
+            <div><p class="eyebrow">Człowiek</p><p class="body-2">ocenia nietypowe sprawy i rozmawia z klientem, gdy trzeba coś ustalić</p></div>
+          </div>
+
+          <h2 id="agent">Czym jest agent AI</h2>
+          <p class="body-2">Agent AI to automat, który sam decyduje, co zrobić dalej, ale tylko w granicach, które mu
+            wyznaczymy. W Bodtechu agent czyta reklamację i wybiera, co z nią zrobić: prośbę o telefon przekazuje
+            człowiekowi, przy braku numeru prosi klienta o uzupełnienie, a kompletną sprawę wysyła rzeczoznawcy. Do
+            klienta pisze tylko w takich prostych sprawach.</p>
+          <p class="body-2">Gdy programu nie da się z niczym połączyć, dane wpisuje robot RPA w tych samych oknach co
+            pracownik. Więcej piszemy we wpisie <a href="{{ROOT}}blog/co-to-jest-rpa/">Co to jest RPA</a>.</p>
+
+          <h2 id="przyklady">Jak automatyzacja AI działa w polskich firmach: cztery przykłady</h2>
+          <h3>Drukarnia etykiet: zamówienia z maili trafiają do ERP</h3>
+          <p class="body-2">Eticod z Katowic dostaje od 300 do 500 zamówień miesięcznie, a każdy klient wysyła je po
+            swojemu. Przepisanie jednego zajmowało komuś 20–25 minut.</p>
+          <ul class="art-list body-2">
+            <li><b>AI</b> czyta treść maila i załącznik, a potem wyciąga indeksy, ilości i terminy.</li>
+            <li><b>Program</b> sprawdza, czy są wszystkie pola, i liczy daty wysyłki i produkcji. Robot wpisuje
+              zamówienie do ERP w tych samych oknach co pracownik, bo programu drukarni nie da się z niczym połączyć.</li>
+            <li><b>Człowiek</b> uzupełnia zamówienia, w których czegoś brakuje, na przykład indeksu, gdy klient pisze tylko „jak ostatnio”.</li>
+          </ul>
+          <p class="body-2">Według naszego wyliczenia zespół oszczędza około 160&nbsp;godzin miesięcznie, a odkąd automat ruszył w marcu 2026, do
+            systemu nie trafił ani jeden błędny wpis. <a href="{{ROOT}}realizacje/eticod/">Opis wdrożenia w Eticodzie</a>.</p>
+
+          <h3>Producent ekspozytorów: faktury z maili trafiają do arkusza</h3>
+          <p class="body-2">W Holboksie faktury przychodzą mailem jako PDF-y albo skany. Zespół przepisywał je do arkuszy
+            i schodziło na to od 30 do 40&nbsp;godzin miesięcznie.</p>
+          <ul class="art-list body-2">
+            <li><b>AI</b> czyta PDF albo skan i wyciąga dostawcę, numer, daty i kwoty.</li>
+            <li><b>Program</b> sprawdza, czy nie ma pustych pól, i wpisuje fakturę do arkusza z logiem. Faktury, które mają zawsze ten sam układ, od grudnia 2026 czyta zwykły program. Przy nich nie korzystamy już z AI.</li>
+            <li><b>Człowiek</b> uzupełnia dokumenty z pustym albo nieczytelnym polem.</li>
+          </ul>
+          <p class="body-2">Od listopada 2025 automat wpisał do arkusza około 2&nbsp;400 dokumentów.
+            <a href="{{ROOT}}realizacje/holbox/">Opis wdrożenia w Holboksie</a>.</p>
+
+          <h3>Odlewnia: rzeczoznawca dostaje kompletną reklamację</h3>
+          <p class="body-2">Do Bodtechu z Wodzisławia Śląskiego przychodzi około 20 reklamacji miesięcznie. Klienci piszą
+            w różnych językach i dołączają zdjęcia uszkodzeń, a zanim sprawa trafiała do rzeczoznawcy, ktoś spędzał nad
+            nią mniej więcej godzinę.</p>
+          <ul class="art-list body-2">
+            <li><b>AI</b> rozpoznaje język i opisuje uszkodzenia na zdjęciach. Gdy brakuje numeru reklamacji, prosi o niego klienta w jego języku.</li>
+            <li><b>Program</b> zakłada sprawę w rejestrze, odkłada zdjęcia do folderu reklamacji i wysyła komplet
+              rzeczoznawcy.</li>
+            <li><b>Człowiek</b> ocenia reklamację. Prośbę klienta o telefon ktoś z zespołu dostaje od razu.</li>
+          </ul>
+          <p class="body-2"><a href="{{ROOT}}realizacje/bodtech/">Opis wdrożenia w Bodtechu</a>.</p>
+
+          <h3>Przewoźnik kurierski: automat pilnuje terminów, a kierownik przypisuje koszty</h3>
+          <p class="body-2">Art-Tim jest podwykonawcą firm kurierskich, a jego auta jeżdżą w pięciu miastach.</p>
+          <ul class="art-list body-2">
+            <li><b>AI</b> odczytuje z maili polisy i dokumenty z przeglądów.</li>
+            <li><b>Program</b> wpisuje daty do rejestru i miesiąc przed terminem wysyła przypomnienie. Pobiera też
+              zamówienia z hurtowni części.</li>
+            <li><b>Człowiek</b> przypisuje koszt do auta. Kierownikowi zajmuje to 30&nbsp;sekund, a automat nie ma skąd
+              wiedzieć, do którego auta kupiono część.</li>
+          </ul>
+          <p class="body-2">Według danych z systemu klienta między marcem a lipcem 2026 miesięczne koszty zakupów spadły
+            o 30%. W tej części AI nic nie robi. Pracują tu zwykły program i kierownik, który na bieżąco widzi koszt każdego auta.
+            <a href="{{ROOT}}realizacje/art-tim/">Opis wdrożenia w Art-Timie</a>.</p>
+
+          <h2 id="bez-ai">Gdzie AI nie jest potrzebne</h2>
+          <p class="body-2">Zwykły program wystarczy, gdy dane przychodzą zawsze w tej samej postaci, na przykład jako eksport z systemu albo dokument w stałym układzie. Jest wtedy tańszy i za każdym razem działa tak samo. Dlatego
+            w Holboksie część faktur czyta już sam program.</p>
+          <p class="body-2">Decyzji nie oddajemy AI. Model może najwyżej poprosić klienta o brakujący numer, ale reklamację ocenia rzeczoznawca, a nietypowe sprawy załatwia człowiek.</p>
+          <p class="body-2">Liczy się też czas. Dwadzieścia spraw miesięcznie po godzinie warto zautomatyzować, ale przy dwudziestu sprawach po minucie taniej wyjdzie robić je dalej ręcznie.</p>
+          <p class="body-2">Model AI to usługa, którą dostawca może w każdej chwili zmienić. Dlatego program sprawdza każdy odczyt tak samo, także długo po wdrożeniu.</p>
+          <aside class="art-take" aria-label="Naszym zdaniem">
+            <p class="eyebrow">Naszym zdaniem</p>
+            <p class="body-2"><b>Zacznijcie od procesu.</b> Kto szuka, gdzie by tu wdrożyć AI, rzadko znajduje coś, co się zwróci. Lepiej spisać, co ktoś u Was robi ręcznie dzień w dzień, i dopiero wtedy
+              sprawdzić, czy przyda się przy tym AI.</p>
+          </aside>
+
+          <h2 id="koszt">Ile kosztuje automatyzacja AI</h2>
+          <ul class="art-list body-2">
+            <li><b>Rozmowa</b> trwa pół godziny i nic nie kosztuje. Najpierw Wy mówicie, gdzie Waszym zdaniem ucieka czas,
+              potem my opowiadamy, co moglibyśmy zrobić. <a href="{{ROOT}}kontakt/">Umówcie rozmowę</a>.</li>
+            <li><b>Audyt</b> kosztuje 2&nbsp;500&nbsp;zł netto. Przez około dwa dni sprawdzamy, co da się zautomatyzować
+              i czy to się zwróci. Na koniec dostajecie podsumowanie, a kwotę audytu odliczamy od wdrożenia. Więcej piszemy we wpisie
+              <a href="{{ROOT}}blog/audyt-procesow-w-firmie/">Audyt procesów przed automatyzacją</a>.</li>
+            <li><b>Wdrożenie</b> kosztuje od 5&nbsp;000&nbsp;zł netto i trwa od trzech do siedmiu tygodni. Dokładną cenę podajemy po audycie. 30 dni na poprawki w cenie.</li>
+            <li><b>Opieka</b> po wdrożeniu kosztuje od 500&nbsp;zł netto miesięcznie i nie musicie jej brać. Za pierwszy miesiąc nie płacicie. Potem miesięczny okres wypowiedzenia.</li>
+            <li><b>Za model AI</b> płaci się osobno, a kwota zależy od tego, ile model przeczyta i napisze. Przy kilkuset jedno- albo dwustronicowych
+              dokumentach miesięcznie wychodzi zwykle kilkadziesiąt złotych. Dostawcy co jakiś czas zmieniają ceny, więc
+              dokładną kwotę liczymy przy wycenie.</li>
+          </ul>
+          <p class="body-2">Najwięcej pracy jest przy wyjątkach i przy połączeniu z Waszym programem. Samo AI to mała
+            część kosztu. Te same kwoty znajdziecie w <a href="{{ROOT}}#cennik">cenniku na stronie głównej</a>.</p>
+
+          <h2 id="start">Od czego zacząć automatyzację AI w firmie</h2>
+          <p class="body-2">Zanim zamówicie automatyzację procesów z AI, zróbcie prosty test. Weźcie jedno zamówienie albo reklamację i sprawdźcie, przez czyje ręce przechodzi. Policzcie, ile razy ktoś przepisywał te same dane i ile to trwało. Jeśli schodzą na to komuś godziny w tygodniu, a dokumenty przychodzą w różnych układach, AI ma tu co robić. Gdy układ jest zawsze ten sam, wystarczy zwykły program.</p>
+          <p class="body-2">Ile kosztuje Was ręczna praca, policzycie w <a href="{{ROOT}}#kalkulator">kalkulatorze na naszej
+            stronie głównej</a>. O tym, jak wybrać pierwszy proces, piszemy szerzej we wpisie
+            <a href="{{ROOT}}blog/automatyzacja-biznesu/">Automatyzacja biznesu w MŚP</a>, a o zakładach produkcyjnych we wpisie
+            <a href="{{ROOT}}blog/automatyzacja-procesow-produkcyjnych/">Automatyzacja procesów produkcyjnych</a>. Jeśli wyszły Wam godziny w tygodniu, <a href="{{ROOT}}kontakt/">opowiedzcie nam o tym procesie na bezpłatnej rozmowie</a>.</p>
+
+          <h2 id="pytania">Częste pytania</h2>
+          <div class="faq">
+            <details open>
+              <summary>
+                <h3>Czy automatyzacja AI zastąpi naszych pracowników?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Ten sam zespół obsłuży więcej spraw, bo przepisywanie i szukanie danych przejmuje automat. Ważne rozmowy z klientami i decyzje dalej należą do ludzi.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Czy nasze dane trafią do AI?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Tak, ale tylko to, co trzeba odczytać, na przykład treść jednego maila albo jeden załącznik. O tym, dokąd trafiają te dane i jak je chronimy, piszemy we wpisie <a href="{{ROOT}}blog/bezpieczenstwo-danych-ai/">Czy AI jest bezpieczne dla danych firmy</a>.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Czy musimy zmieniać nasze programy?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Zwykle nie. Automat łączy się z tym, czego używacie: z pocztą albo z ERP. Jeśli programu nie da się z niczym połączyć, robot wpisuje dane w tych samych oknach co pracownik.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>W czym budujecie automatyzacje AI?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Najczęściej w n8n, na naszym serwerze albo na Waszym, jeśli wolicie. Do czytania dokumentów używamy modeli AI przez API, a tam, gdzie dane mają stały układ, wystarczą zwykłe reguły.</div>
+            </details>
+          </div>
+
+          <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
+            <a class="link-more" href="{{ROOT}}blog/">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"></path></svg>
+              Wszystkie wpisy
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-navy glow-bottom" aria-labelledby="cta-h" data-animated data-cta-deco>
+    <svg class="bg-deco" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M -20,90 H 300 Q 330,90 330,120 V 220" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 1460,120 H 1180 Q 1150,120 1150,150 V 280" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M -20,430 H 220" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <path d="M 1460,400 H 1260" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <rect x="326" y="216" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <rect x="1146" y="276" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M -20,90 H 300 Q 330,90 330,120 V 220"></animateMotion></circle>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="6s"></set><animateMotion dur="12s" begin="6s" repeatCount="indefinite" path="M 1460,120 H 1180 Q 1150,120 1150,150 V 280"></animateMotion></circle>
+    </svg>
+    <div class="wrap">
+      <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
+        <h2 id="cta-h">Opowiedzcie nam o jednym procesie.</h2>
+        <p class="lead" style="max-width: 580px;">Odezwiemy się w ciągu 24 godzin. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+        <a class="btn btn-primary glow" href="{{ROOT}}kontakt/">Umów bezpłatną konsultację</a>
+        <p class="row small cta-contacts">
+          <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+          <span class="cta-dot" aria-hidden="true"></span>
+          <a href="tel:+48509843514">+48 509 843 514</a>
+        </p>
+      </div>
+    </div>
+  </section>
